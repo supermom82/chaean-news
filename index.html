@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>채안's 문해력 쑥쑥 뉴스</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="문해력 쑥쑥 뉴스" />
+  <meta name="theme-color" content="#7C3AED" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+    :root {
+      --bg: #FAF7FF;
+      --surface: #FFFFFF;
+      --surface-muted: #F3EEFF;
+      --ink: #2E1065;
+      --ink-sub: #6B5B8F;
+      --ink-faint: #9C8FC0;
+      --line: #DDD6FE;
+      --accent: #7C3AED;
+      --accent-soft: #EDE9FE;
+      --deep: #4C1D95;
+      --done: #16A34A;
+      --done-soft: #DCFCE7;
+      --warn: #DC2626;
+      --warn-soft: #FEF2F2;
+      --tip-bg: #4C1D95;
+      --tip-ink: #FFFFFF;
+      --shadow: 0 2px 12px rgba(76, 29, 149, 0.07);
+      --shadow-lg: 0 10px 30px rgba(76, 29, 149, 0.16);
+      --radius: 18px;
+      --radius-sm: 13px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #140F23;
+        --surface: #1F1834;
+        --surface-muted: #2A2147;
+        --ink: #F4F0FF;
+        --ink-sub: #BEAEDD;
+        --ink-faint: #8E7FB5;
+        --line: #3B2D63;
+        --accent: #A78BFA;
+        --accent-soft: #2E2352;
+        --deep: #C9B8FF;
+        --done: #34D399;
+        --done-soft: #10301F;
+        --warn: #F87171;
+        --warn-soft: #33161A;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.62;
+      overflow-x: clip;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= 헤더 ================= */
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 2px dashed var(--line);
+      padding-bottom: 12px;
+    }
+
+    .head-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(140deg, #A78BFA, var(--accent));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand h1 {
+      margin: 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      font-size: 23px;
+      letter-spacing: -0.01em;
+      color: var(--deep);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      letter-spacing: -0.01em;
+    }
+
+    /* 주제 선택란 (전체 폭) */
+    .topic-row {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .topic-select {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      background: var(--surface) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='M1.6 1.6 7.5 7.5 13.4 1.6' fill='none' stroke='%237C3AED' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+      border: 2px solid var(--accent);
+      border-radius: 999px;
+      color: var(--deep);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 11px 42px 11px 18px;
+      text-overflow: ellipsis;
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(124, 58, 237, 0.13);
+      letter-spacing: -0.01em;
+    }
+    .topic-select:focus { box-shadow: 0 0 0 4px var(--accent-soft); }
+
+    /* 탭 (한 줄 둥근 버튼 4개) */
+    nav.tab-nav {
+      max-width: 880px;
+      margin: 10px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .tab-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 9px 4px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      letter-spacing: -0.02em;
+      transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .tab-btn:hover { background: var(--accent-soft); color: var(--deep); }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+
+    /* ================= 레이아웃 ================= */
+    main.wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 16px calc(52px + env(safe-area-inset-bottom));
+    }
+    .view > * + * { margin-top: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    @media (min-width: 640px) {
+      .card { padding: 24px; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--deep);
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--deep);
+      letter-spacing: -0.01em;
+    }
+    .card-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--ink-sub);
+      font-weight: 500;
+    }
+
+    /* ================= 뉴스 ================= */
+    .article-title {
+      margin: 12px 0 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.32;
+      color: var(--deep);
+      letter-spacing: -0.02em;
+    }
+    .article-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.55;
+    }
+
+    .summary-box {
+      margin-top: 16px;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+    }
+    .summary-box .sb-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: .02em;
+      margin-bottom: 3px;
+    }
+    .summary-box p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.75;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .article-body { margin-top: 20px; }
+    .article-body p {
+      margin: 0 0 16px;
+      font-size: 16.5px;
+      line-height: 2.05;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .article-body p:last-child { margin-bottom: 0; }
+
+    .word {
+      font: inherit;
+      color: var(--deep);
+      font-weight: 800;
+      background: none;
+      border: 0;
+      border-bottom: 2px dotted var(--accent);
+      border-radius: 2px;
+      padding: 0 1px;
+      margin: 0;
+      cursor: pointer;
+      line-height: inherit;
+    }
+    .word:hover, .word:focus-visible, .word.open {
+      background: var(--accent-soft);
+      outline: none;
+    }
+
+    .article-hint {
+      margin: 18px 0 0;
+      padding-top: 13px;
+      border-top: 1px dashed var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-faint);
+    }
+
+    /* 말풍선 */
+    .word-tip {
+      position: fixed;
+      z-index: 200;
+      max-width: 268px;
+      background: var(--tip-bg);
+      color: var(--tip-ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      padding: 10px 14px;
+      border-radius: 13px;
+      box-shadow: var(--shadow-lg);
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .word-tip::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: var(--ax, 24px);
+      width: 12px;
+      height: 12px;
+      background: var(--tip-bg);
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+    .word-tip.above::after { top: auto; bottom: -5px; }
+    .word-tip .tip-word {
+      display: block;
+      font-size: 11px;
+      font-weight: 900;
+      color: #D8CCFF;
+      margin-bottom: 2px;
+      letter-spacing: .02em;
+    }
+
+    /* ================= 낭독 녹음 ================= */
+    .rec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .rec-title {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 19px;
+      color: var(--deep);
+      letter-spacing: -0.01em;
+    }
+    .rec-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--ink-sub);
+      background: var(--surface-muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+    .rec-status.on { color: var(--warn); }
+    .rec-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--ink-faint);
+      display: inline-block;
+    }
+    .rec-status.on .rec-dot { background: var(--warn); animation: pulse 1.1s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+
+    .rec-desc { margin: 8px 0 0; font-size: 13px; color: var(--ink-sub); font-weight: 500; line-height: 1.7; }
+
+    .rec-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 12px 20px;
+      cursor: pointer;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform .12s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
+    }
+    .btn-primary:hover { background: var(--deep); }
+    .btn-quiet {
+      background: var(--surface-muted);
+      color: var(--ink-sub);
+      border: 1.5px solid var(--line);
+    }
+    .btn-quiet:hover { color: var(--deep); border-color: var(--accent); }
+    .btn-done {
+      background: var(--done);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.26);
+    }
+    .btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+    .rec-time {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-width: 82px;
+      text-align: center;
+    }
+
+    .rec-result { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+    .rec-result audio { width: 100%; height: 42px; }
+    .rec-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+
+    .rec-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--deep);
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+    .rec-note:empty { display: none; }
+
+    /* ================= 단어장 ================= */
+    .vocab-list { margin-top: 16px; display: grid; gap: 12px; }
+    @media (min-width: 720px) { .vocab-list { grid-template-columns: 1fr 1fr; } }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      position: relative;
+    }
+    .vc-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .vc-word {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 22px;
+      color: var(--deep);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .vc-hanja {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent);
+      background: None;
+      letter-spacing: .06em;
+    }
+    .vc-parts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+    .part {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+    .part b {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: var(--deep);
+      line-height: 1;
+    }
+    .vc-meaning {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      line-height: 1.75;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .vc-fam { margin-top: 11px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .fam-label { font-size: 11px; font-weight: 900; color: var(--ink-faint); letter-spacing: -0.01em; }
+    .fam-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--surface-muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--deep);
+    }
+    .fam-chip i {
+      font-style: normal;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 12px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    /* ================= 단어매칭 ================= */
+    .score-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .score-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      background: var(--surface-muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+    }
+    .score-pill b { color: var(--accent); font-size: 14px; }
+
+    .match-board {
+      position: relative;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 9px 44px;
+      align-items: start;
+    }
+    @media (max-width: 400px) { .match-board { gap: 8px 28px; } }
+
+    #match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .match-line { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; fill: none; opacity: 0; animation: lineIn .3s ease forwards; }
+    #match-svg .match-dot { fill: var(--accent); }
+    #match-svg marker path { fill: var(--accent); }
+    @keyframes lineIn { to { opacity: 1; } }
+
+    .match-col { display: flex; flex-direction: column; gap: 9px; }
+
+    .match-item {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.45;
+    }
+    .match-item.left {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 17px;
+      color: var(--deep);
+      justify-content: center;
+      letter-spacing: -0.01em;
+      min-height: 64px;
+    }
+    .match-item.right {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      padding: 9px 11px;
+      min-height: 64px;
+    }
+    .match-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .match-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, .18);
+    }
+    .match-item.matched {
+      border-color: var(--done);
+      background: var(--done-soft);
+      cursor: default;
+      box-shadow: none;
+    }
+    .match-item.matched.left { color: var(--done); }
+    .match-item.matched.right { color: var(--ink); }
+    .match-item.matched::after {
+      content: '✔';
+      color: var(--done);
+      font-size: 12px;
+      margin-left: auto;
+      font-weight: 900;
+    }
+    .match-item.matched.left::after { margin-left: 4px; }
+    .match-item.wrong {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      animation: shake .42s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-5px); }
+      38% { transform: translateX(5px); }
+      58% { transform: translateX(-3px); }
+      78% { transform: translateX(3px); }
+    }
+
+    .match-hint {
+      margin: 15px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+
+    .match-result {
+      margin-top: 16px;
+      text-align: center;
+      background: var(--done-soft);
+      border: 1.5px dashed var(--done);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+    }
+    .match-result .mr-title {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 21px;
+      color: var(--done);
+      letter-spacing: -0.01em;
+    }
+    .match-result p { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-sub); }
+    .match-result .btn { margin-top: 13px; }
+
+    /* ================= 토론대장 ================= */
+    .debate-q {
+      margin: 12px 0 0;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 21px;
+      line-height: 1.45;
+      color: var(--deep);
+      letter-spacing: -0.01em;
+    }
+    .stance-grid { margin-top: 15px; display: grid; gap: 12px; }
+    @media (min-width: 700px) { .stance-grid { grid-template-columns: 1fr 1fr; } }
+
+    .stance-card {
+      background: var(--surface-muted);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .stance-card:hover { border-color: var(--accent); }
+    .stance-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .stance-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stance-label { font-size: 14.5px; font-weight: 900; color: var(--deep); letter-spacing: -0.01em; }
+    .stance-check {
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 3px 9px;
+      opacity: 0;
+      transition: opacity .15s ease;
+    }
+    .stance-card.selected .stance-check { opacity: 1; }
+
+    .opinion-list { margin: 10px 0 0; padding: 0; list-style: none; }
+    .opinion-list li {
+      position: relative;
+      padding-left: 15px;
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 600;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+    .opinion-list li::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .6;
+    }
+
+    .field-label {
+      display: block;
+      margin: 20px 0 8px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--deep);
+      letter-spacing: -0.01em;
+    }
+    textarea.thought {
+      width: 100%;
+      min-height: 104px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.8;
+      padding: 13px;
+      outline: none;
+      resize: vertical;
+    }
+    textarea.thought:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .debate-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+    .debate-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--deep);
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+    .debate-note:empty { display: none; }
+
+    .btn-print {
+      background: var(--surface);
+      color: var(--accent);
+      border: 1.6px dashed var(--accent);
+    }
+    .btn-print:hover { background: var(--accent-soft); }
+    .print-hint {
+      margin: 10px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--ink-faint);
+    }
+
+    /* ================= 활동지 인쇄 (A4 1장) ================= */
+    @page { size: A4; margin: 10mm 12mm; }
+
+    /* 화면에서는 감춰 두고, 인쇄할 때만 보입니다 */
+    #print-area { display: none; }
+
+    #print-area {
+      width: 186mm;
+      color: #111;
+      background: #fff;
+      font-family: 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', -apple-system, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      text-align: left;
+    }
+    #print-area * { box-sizing: border-box; }
+
+    .ps-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 5mm;
+      padding-bottom: 1.8mm;
+      border-bottom: 1.6pt solid #111;
+    }
+    .ps-brand {
+      font-family: 'Jua', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif;
+      font-size: 10pt;
+      color: #5B21B6;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .ps-topic {
+      margin-top: 0.6mm;
+      font-size: 15.5pt;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #111;
+    }
+    .ps-fields {
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4mm;
+      font-size: 8.6pt;
+      font-weight: 700;
+      color: #333;
+      white-space: nowrap;
+    }
+    .ps-field { display: flex; align-items: flex-end; gap: 1.2mm; }
+    .ps-line {
+      display: inline-block;
+      height: 4.4mm;
+      border-bottom: 0.7pt solid #444;
+      align-self: flex-end;
+    }
+    .ps-name-line { width: 26mm; }
+    .ps-date-short { width: 7.5mm; }
+
+    .ps-sec { margin-top: 3.2mm; }
+    .ps-h {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+      margin: 0 0 1.5mm;
+      padding: 0.6mm 0 0.6mm 2.4mm;
+      border-left: 1.5mm solid #7C3AED;
+      font-size: 11.6pt;
+      font-weight: 900;
+      color: #111;
+    }
+    .ps-h em { font-style: normal; font-size: 8.4pt; font-weight: 700; color: #6B7280; }
+
+    table.ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.ps-table td {
+      width: 50%;
+      border: 0.7pt solid #9CA3AF;
+      padding: 1.6mm 2.2mm;
+      vertical-align: top;
+    }
+    .ps-vtop { display: flex; align-items: baseline; gap: 1.8mm; }
+    .ps-word { font-size: 11.4pt; font-weight: 900; color: #111; }
+    .ps-hanja { font-size: 10pt; font-weight: 700; color: #5B21B6; letter-spacing: 0.08em; }
+    .ps-parts { margin-top: 0.6mm; font-size: 8.2pt; font-weight: 700; color: #374151; }
+    .ps-parts b { color: #7C3AED; font-weight: 900; }
+    .ps-mean { margin-top: 0.6mm; font-size: 8.6pt; color: #1F2937; word-break: keep-all; }
+    .ps-fam { margin-top: 0.6mm; font-size: 8.2pt; color: #4B5563; word-break: keep-all; }
+    .ps-fam b { color: #7C3AED; font-weight: 900; }
+
+    .ps-q {
+      display: flex;
+      align-items: baseline;
+      gap: 2.4mm;
+      padding: 2mm 3mm;
+      border: 1pt solid #374151;
+      border-radius: 1.6mm;
+      background: #F5F0FF;
+    }
+    .ps-q-label {
+      flex: none;
+      font-size: 8pt;
+      font-weight: 900;
+      color: #5B21B6;
+      border: 0.7pt solid #7C3AED;
+      border-radius: 999px;
+      padding: 0.2mm 2mm;
+    }
+    .ps-q-text { font-size: 11.6pt; font-weight: 900; color: #111; line-height: 1.35; }
+
+    .ps-ops {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 2mm;
+      border: 0.7pt solid #9CA3AF;
+    }
+    .ps-op {
+      display: table-cell;
+      width: 50%;
+      vertical-align: top;
+      padding: 1.6mm 2.4mm 2mm;
+    }
+    .ps-op + .ps-op { border-left: 0.7pt solid #9CA3AF; }
+    .ps-op-t { font-size: 9.6pt; font-weight: 900; margin-bottom: 0.4mm; }
+    .ps-op.agree .ps-op-t { color: #1D4ED8; }
+    .ps-op.disagree .ps-op-t { color: #B91C1C; }
+    .ps-op ul { margin: 0; padding-left: 4mm; }
+    .ps-op li {
+      margin-top: 0.6mm;
+      font-size: 8.6pt;
+      line-height: 1.4;
+      color: #1F2937;
+      word-break: keep-all;
+    }
+
+    .ps-stance { display: flex; align-items: center; gap: 5mm; margin-top: 2.4mm; }
+    .ps-stance-label { font-size: 9.6pt; font-weight: 900; }
+    .ps-check { display: inline-flex; align-items: center; gap: 1.6mm; font-size: 10.4pt; font-weight: 900; }
+    .ps-check i {
+      width: 4.6mm;
+      height: 4.6mm;
+      border: 0.9pt solid #111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-style: normal;
+      font-size: 9pt;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .ps-stance-hint { font-size: 8pt; font-weight: 700; color: #6B7280; }
+
+    .ps-write-label { margin-top: 2.6mm; font-size: 9.6pt; font-weight: 900; }
+    .ps-write-label em { font-style: normal; font-size: 8.2pt; font-weight: 700; color: #6B7280; }
+    .ps-write {
+      position: relative;
+      margin-top: 1.2mm;
+      border: 0.8pt solid #6B7280;
+      border-radius: 1.6mm;
+    }
+    .ps-rule { height: 8.4mm; border-bottom: 0.5pt solid #C7C9CE; }
+    .ps-rule:last-child { border-bottom: none; }
+    .ps-written {
+      position: absolute;
+      top: 0.2mm;
+      left: 3mm;
+      right: 3mm;
+      margin: 0;
+      font-size: 10.2pt;
+      line-height: 8.4mm;
+      color: #111;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ps-foot {
+      margin-top: 2.6mm;
+      padding-top: 1.4mm;
+      border-top: 0.5pt dashed #C7C9CE;
+      text-align: center;
+      font-size: 7.6pt;
+      font-weight: 700;
+      color: #9CA3AF;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #111 !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      header.app-header, nav.tab-nav, main.wrap, footer.app-foot, #word-tip { display: none !important; }
+      #print-area { display: block !important; }
+      #print-area .ps-head, #print-area .ps-sec, #print-area table.ps-table,
+      #print-area .ps-ops, #print-area .ps-write { break-inside: avoid; page-break-inside: avoid; }
+    }
+
+    footer.app-foot {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 16px 30px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-faint);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="head-inner">
+      <div class="brand">
+        <div class="brand-icon">💜</div>
+        <div class="brand-text">
+          <h1>채안's 문해력 쑥쑥 뉴스</h1>
+          <p>하루 한 편, 읽고 · 낭독하고 · 생각해요</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-row">
+      <select id="topic-select" class="topic-select" aria-label="주제 선택"></select>
+    </div>
+
+    <nav class="tab-nav" aria-label="학습 메뉴">
+      <button type="button" id="tab-news" class="tab-btn active" onclick="switchTab('news')">뉴스</button>
+      <button type="button" id="tab-vocab" class="tab-btn" onclick="switchTab('vocab')">단어장</button>
+      <button type="button" id="tab-match" class="tab-btn" onclick="switchTab('match')">단어매칭</button>
+      <button type="button" id="tab-debate" class="tab-btn" onclick="switchTab('debate')">토론대장</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ==================== 뉴스 ==================== -->
+    <section id="view-news" class="view">
+      <div class="card">
+        <span id="news-badge" class="badge"></span>
+        <h2 id="news-title" class="article-title"></h2>
+        <p id="news-sub" class="article-sub"></p>
+
+        <div class="summary-box">
+          <span class="sb-label">한 줄 요약</span>
+          <p id="news-summary"></p>
+        </div>
+
+        <div id="news-body" class="article-body"></div>
+
+        <p class="article-hint">👆 점선이 그어진 단어를 눌러 보세요. 쉬운 말로 뜻을 알려 줘요.</p>
+      </div>
+
+      <div class="card">
+        <div class="rec-head">
+          <span class="rec-title">🎙️ 낭독해서 엄마에게 전송하기</span>
+          <span id="rec-status" class="rec-status"><span class="rec-dot"></span><span id="rec-status-text">아직 녹음 전</span></span>
+        </div>
+        <p class="rec-desc">기사를 소리 내어 한 번 읽어 보세요. 다 읽었으면 아래 버튼을 눌러 녹음하고, 엄마에게 바로 보낼 수 있어요.</p>
+
+        <div class="rec-row">
+          <button type="button" id="btn-rec" class="btn btn-primary" onclick="toggleRecording()">⏺️ 녹음 시작</button>
+          <div class="rec-time" id="rec-time">0:00</div>
+        </div>
+
+        <div id="rec-result" class="rec-result hidden">
+          <audio id="rec-audio" controls preload="metadata"></audio>
+          <div class="rec-actions">
+            <button type="button" class="btn btn-done" onclick="sendToMom()">📤 엄마에게 전송하기</button>
+            <a id="dl-rec" class="btn btn-quiet" download="채안_낭독.webm">💾 파일로 저장</a>
+          </div>
+        </div>
+
+        <p id="rec-note" class="rec-note"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 단어장 ==================== -->
+    <section id="view-vocab" class="view hidden">
+      <div class="card">
+        <h2 class="card-title">📚 오늘 나온 어려운 낱말</h2>
+        <p class="card-desc">한자를 하나씩 뜯어 보면 뜻이 저절로 보여요. 마지막 줄에는 그 한자가 들어간 쉬운 낱말도 모아 두었어요.</p>
+        <div id="vocab-list" class="vocab-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 단어매칭 ==================== -->
+    <section id="view-match" class="view hidden">
+      <div class="card">
+        <h2 class="card-title">🎯 낱말과 뜻을 화살표로 이어 보세요</h2>
+        <p class="card-desc">왼쪽 낱말을 먼저 누르고, 이어서 오른쪽 뜻을 누르면 화살표가 그려져요.</p>
+
+        <div class="score-row">
+          <div class="score-pill">맞춘 개수 <b id="match-score">0</b> / <span id="match-total">0</span></div>
+          <div class="score-pill">틀린 횟수 <b id="match-wrong">0</b></div>
+        </div>
+
+        <div id="match-board" class="match-board">
+          <svg id="match-svg" aria-hidden="true"></svg>
+          <div class="match-col" id="match-left"></div>
+          <div class="match-col" id="match-right"></div>
+        </div>
+
+        <p class="match-hint" id="match-hint">모두 이으면 축하 메시지가 나와요!</p>
+
+        <div id="match-result" class="match-result hidden" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 토론대장 ==================== -->
+    <section id="view-debate" class="view hidden">
+      <div class="card">
+        <h2 class="card-title">💬 생각을 키우는 토론대장</h2>
+        <p class="card-desc">친구들의 생각을 읽고, 채안이 생각을 골라 보세요.</p>
+
+        <p id="debate-q" class="debate-q"></p>
+
+        <div class="stance-grid">
+          <div id="card-agree" class="stance-card" onclick="selectStance('agree')" role="button" tabindex="0">
+            <div class="stance-top">
+              <span class="stance-label">👍 찬성하는 친구들</span>
+              <span class="stance-check">선택!</span>
+            </div>
+            <ul id="agree-list" class="opinion-list"></ul>
+          </div>
+
+          <div id="card-disagree" class="stance-card" onclick="selectStance('disagree')" role="button" tabindex="0">
+            <div class="stance-top">
+              <span class="stance-label">👎 반대하는 친구들</span>
+              <span class="stance-check">선택!</span>
+            </div>
+            <ul id="disagree-list" class="opinion-list"></ul>
+          </div>
+        </div>
+
+        <label class="field-label" for="thought">✏️ 나는 어느 쪽인가요? 그렇게 생각한 까닭도 적어 보세요.</label>
+        <textarea id="thought" class="thought" rows="4" placeholder="나는 (찬성 / 반대)예요. 왜냐하면 ..."></textarea>
+
+        <div class="debate-actions">
+          <button type="button" class="btn btn-primary" onclick="sendDebate()">📤 엄마에게 내 생각 보내기</button>
+          <button type="button" class="btn btn-quiet" onclick="copyDebate()">📋 복사하기</button>
+          <button type="button" class="btn btn-print" onclick="printWorksheet()">🖨️ 활동지 인쇄</button>
+        </div>
+        <p class="print-hint">🖨️ 활동지 인쇄를 누르면 오늘 주제의 <b>단어 정리 + 토론 활동지</b>가 A4 한 장으로 나와요. 연필로 내 입장과 내 생각을 적어 보세요.</p>
+        <p id="debate-note" class="debate-note"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 인쇄용 활동지 (A4 1장 · 화면에서는 숨김) ==================== -->
+  <div id="print-area" aria-hidden="true">
+    <div class="ps-head">
+      <div>
+        <div class="ps-brand">채안's 문해력 쑥쑥 뉴스</div>
+        <div class="ps-topic" id="ps-topic"></div>
+      </div>
+      <div class="ps-fields">
+        <div class="ps-field"><b>이름</b><span class="ps-line ps-name-line"></span></div>
+        <div class="ps-field"><b>날짜</b><span class="ps-line ps-date-short"></span>년<span class="ps-line ps-date-short"></span>월<span class="ps-line ps-date-short"></span>일</div>
+      </div>
+    </div>
+
+    <section class="ps-sec">
+      <h3 class="ps-h">1) 핵심 단어 &amp; 한자 정리 <em id="ps-vocab-count"></em></h3>
+      <table class="ps-table" id="ps-vocab"></table>
+    </section>
+
+    <section class="ps-sec">
+      <h3 class="ps-h">2) 찬반 토론 활동지</h3>
+      <div class="ps-q"><span class="ps-q-label">토론 질문</span><span class="ps-q-text" id="ps-q"></span></div>
+      <div class="ps-ops">
+        <div class="ps-op agree">
+          <div class="ps-op-t">👍 찬성하는 친구들</div>
+          <ul id="ps-agree"></ul>
+        </div>
+        <div class="ps-op disagree">
+          <div class="ps-op-t">👎 반대하는 친구들</div>
+          <ul id="ps-disagree"></ul>
+        </div>
+      </div>
+      <div class="ps-stance">
+        <span class="ps-stance-label">내 입장</span>
+        <span class="ps-check" id="ps-chk-agree"><i></i>찬성</span>
+        <span class="ps-check" id="ps-chk-disagree"><i></i>반대</span>
+        <span class="ps-stance-hint">(내 마음과 같은 칸에 ✔ 하세요)</span>
+      </div>
+      <div class="ps-write-label">✏️ 내 생각 적기 <em>— 왜 그렇게 생각했나요? 까닭을 자세히 적어 보세요.</em></div>
+      <div class="ps-write" id="ps-write"></div>
+    </section>
+
+    <div class="ps-foot">채안's 문해력 쑥쑥 뉴스 · 하루 한 편 읽고 생각하는 힘을 키워요</div>
+  </div>
+
+  <footer class="app-foot">채안이의 문해력 쑥쑥 뉴스 · 매일 조금씩 읽는 힘이 자라요</footer>
+
+  <div id="word-tip" class="word-tip hidden" role="tooltip"></div>
+
+  <script>
+    /* ============================================================
+       0. 공통 도우미
+       ============================================================ */
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    let widCounter = 0;
+
+    /* 점선 밑줄 단어 + 말풍선 뜻풀이 */
+    function w(text, tip) {
+      widCounter += 1;
+      return '<button type="button" class="word" data-wid="w' + widCounter + '" data-word="' + esc(text) + '" data-tip="' + esc(tip) + '">' + esc(text) + '</button>';
+    }
+
+    /* ============================================================
+       1. 주제 데이터 (10세 눈높이)
+       ============================================================ */
+    const DATA = [
+      {
+        id: 't1',
+        menu: '주제 01 - 남극 펭귄 똥의 비밀',
+        badge: '주제 01 · 과학 / 자연',
+        title: '남극 펭귄 똥의 비밀',
+        sub: '펭귄 똥에서 생긴 구름이 남극을 시원하게 지켜 줘요',
+        summary: '남극에 오래오래 쌓인 펭귄 똥은 암모니아 기체를 만들고, 그 기체가 구름을 만드는 씨앗이 되어 햇빛을 막아 남극의 기후를 조금 시원하게 해 줘요.',
+        body: [
+          '남극에는 펭귄이 아주 많아요. 펭귄들은 남극 곳곳에서 똥을 눠요. 그 똥이 오래오래 쌓여서 커다란 똥 언덕이 되었어요. 그런데 이 똥 속에는 아무도 몰랐던 ' + w('비밀', '남에게 알려지지 않고 숨겨져 있던 신기한 일이에요.') + '이 있었어요.',
+          '과학자들은 펭귄 똥 언덕 위의 공기를 ' + w('관측', '눈이나 기계로 잘 살펴보고 재는 일이에요.') + '했어요. 그러자 암모니아라는 ' + w('기체', '공기처럼 눈에 보이지 않고 넓게 퍼지는 물질이에요.') + '가 나오는 것을 알았어요. 암모니아는 똥이 천천히 썩으면서 생기는 기체예요.',
+          '이 기체는 공기 속의 작은 알갱이와 만나 ' + w('화학물질', '물질끼리 섞이거나 변해서 새로 생긴 물질이에요.') + '로 변해요. 그 화학물질은 하늘 높이 올라가 구름을 만드는 씨앗이 된답니다. 그래서 펭귄이 많은 곳 위에는 구름이 더 많이 생겨요.',
+          '구름은 하얗고 밝아서 햇빛을 우주로 ' + w('반사', '빛이 물체에 부딪혀 다시 튕겨 나가는 일이에요.') + '해요. 햇빛이 덜 들어오면 땅도 덜 뜨거워져요. 그래서 펭귄 똥이 만든 구름은 남극의 ' + w('기후', '한곳에서 오랫동안 이어져 온 날씨의 모습이에요.') + '를 조금 시원하게 지켜 줘요.',
+          '물론 똥이 지구를 시원하게 만드는 힘은 아주 작아요. 그런데도 작은 생물의 하루가 큰 자연을 ' + w('보호', '다치거나 망가지지 않게 잘 지켜 주는 일이에요.') + '하는 데 도움을 준다는 사실이 참 신기하지요?',
+          '과학자들의 ' + w('연구', '모르는 것을 깊이 파고들어 알아내는 일이에요.') + ' 덕분에 우리는 아주 작은 것도 서로 이어져 있다는 것을 알게 되었어요.'
+        ],
+        vocab: [
+          { word: '남극', hanja: '南極', parts: [['南', '남녘 남'], ['極', '끝 극']],
+            meaning: '지구의 맨 아래쪽에 있는, 얼음으로 덮인 아주 추운 땅이에요.',
+            fam: [['南', '남쪽'], ['極', '북극']] },
+          { word: '비밀', hanja: '秘密', parts: [['秘', '숨길 비'], ['密', '빽빽할 밀']],
+            meaning: '남에게 알려지지 않고 숨겨져 있는 일이에요.',
+            fam: [['秘', '비밀번호'], ['密', '밀림']] },
+          { word: '연구', hanja: '硏究', parts: [['硏', '갈 연'], ['究', '궁구할 구']],
+            meaning: '모르는 것을 깊이 파고들어 알아내는 일이에요.',
+            fam: [['硏', '연구소'], ['究', '탐구']] },
+          { word: '관측', hanja: '觀測', parts: [['觀', '볼 관'], ['測', '잴 측']],
+            meaning: '눈이나 기계로 잘 살펴보고 재는 일이에요.',
+            fam: [['觀', '관광'], ['測', '측정']] },
+          { word: '기체', hanja: '氣體', parts: [['氣', '기운 기'], ['體', '몸 체']],
+            meaning: '공기처럼 눈에 보이지 않고 넓게 퍼지는 물질이에요.',
+            fam: [['氣', '인기'], ['體', '체력']] },
+          { word: '반사', hanja: '反射', parts: [['反', '돌이킬 반'], ['射', '쏠 사']],
+            meaning: '빛이나 소리가 물체에 부딪혀 다시 튕겨 나가는 일이에요.',
+            fam: [['反', '반대'], ['射', '발사']] },
+          { word: '기후', hanja: '氣候', parts: [['氣', '기운 기'], ['候', '기후 후']],
+            meaning: '한곳에서 오랫동안 이어져 온 날씨의 모습이에요.',
+            fam: [['氣', '기온'], ['候', '후보']] },
+          { word: '보호', hanja: '保護', parts: [['保', '지킬 보'], ['護', '도울 호']],
+            meaning: '다치거나 망가지지 않게 잘 지켜 주는 일이에요.',
+            fam: [['保', '보험'], ['護', '간호']] }
+        ],
+        match: [
+          { word: '남극', meaning: '얼음으로 덮인 지구 맨 아래쪽의 아주 추운 땅' },
+          { word: '연구', meaning: '모르는 것을 깊이 파고들어 알아내는 일' },
+          { word: '관측', meaning: '눈이나 기계로 잘 살펴보고 재는 일' },
+          { word: '기체', meaning: '눈에 보이지 않고 넓게 퍼지는 물질' },
+          { word: '반사', meaning: '빛이 물체에 부딪혀 다시 튕겨 나가는 일' },
+          { word: '보호', meaning: '다치거나 망가지지 않게 잘 지켜 주는 일' }
+        ],
+        debate: {
+          q: '펭귄을 지키기 위해 남극 관광을 줄여야 할까요?',
+          agree: [
+            '사람이 많이 찾아오면 펭귄이 놀라서 알을 잘 품지 못할 수 있어요.',
+            '관광 배와 비행기가 쓰는 연료가 남극의 얼음을 녹게 해요.',
+            '펭귄은 집을 다른 곳으로 옮길 수 없으니 사람이 먼저 조심해야 해요.'
+          ],
+          disagree: [
+            '남극을 직접 보면 자연을 지키고 싶은 마음이 더 커져요.',
+            '정해진 규칙을 잘 지키면 펭귄을 해치지 않고 구경할 수 있어요.',
+            '관광이 줄면 남극을 공부하는 데 쓰는 돈도 함께 줄어들 수 있어요.'
+          ]
+        }
+      },
+      {
+        id: 't2',
+        menu: '주제 02 - 무인 계산대에서도 팁을 내야 할까?',
+        badge: '주제 02 · 경제 / 생활',
+        title: '무인 계산대에서도 팁을 내야 할까?',
+        sub: '직원이 없는 기계가 팁을 달라고 하면 어떻게 해야 할까요?',
+        summary: '미국에서는 직원이 없는 무인 계산대도 손님에게 팁을 요구해요. 전문가들은 팁은 꼭 해야 하는 의무가 아니라 스스로 고르는 선택이어야 한다고 말해요.',
+        body: [
+          '미국의 한 공항에서 한 손님이 ' + w('무인', '사람이 없이 기계가 스스로 일을 하는 것이에요.') + ' ' + w('계산', '물건값이 모두 얼마인지 따져서 알아내는 일이에요.') + '대에서 탄산수를 사려고 했어요. 그런데 화면에 “팁을 남기시겠어요?”라는 글씨가 떴어요.',
+          '미국에서는 좋은 서비스를 받았을 때 직원에게 돈을 조금 더 주는 ' + w('문화', '한 사회가 오랫동안 함께 지켜 온 생활 방식이에요.') + '가 있어요. 이렇게 더 주는 돈을 팁이라고 해요.',
+          '그런데 요즘은 사람이 없는 가게의 ' + w('기계', '사람 대신 일을 해 주는 도구나 장치예요.') + '도 손님에게 팁을 ' + w('요구', '상대에게 무엇을 해 달라고 청하는 일이에요.') + '해요. 물건만 사는 기계 앞에서 팁을 달라고 하니, 많은 사람이 ' + w('불만', '마음에 들지 않아 만족스럽지 않은 느낌이에요.') + '을 느껴요.',
+          '전문가들은 팁은 꼭 해야 하는 ' + w('의무', '반드시 해야 하는 일이에요.') + '가 아니라 스스로 고르는 ' + w('선택', '여럿 가운데 마음에 드는 것을 골라 정하는 일이에요.') + '이어야 한다고 말해요. 로봇이나 기계에 팁을 줄 이유는 거의 없다고도 해요.',
+          '기계는 친절하게 인사하지도 않고, 무거운 짐을 들어 주지도 않아요. 그래서 “고마움을 표하는 돈”이라는 팁의 뜻과 잘 맞지 않아요.',
+          '편리한 기계가 생기면서 팁을 묻는 화면도 함께 따라왔어요. 이런 화면이 생겨도 괜찮은지는 사람들이 함께 생각해 볼 문제예요.'
+        ],
+        vocab: [
+          { word: '무인', hanja: '無人', parts: [['無', '없을 무'], ['人', '사람 인']],
+            meaning: '사람이 없이 기계가 스스로 일을 하는 것이에요.',
+            fam: [['無', '무료'], ['人', '주인']] },
+          { word: '계산', hanja: '計算', parts: [['計', '셈할 계'], ['算', '셈 산']],
+            meaning: '물건값이 모두 얼마인지 따져서 알아내는 일이에요.',
+            fam: [['計', '계획'], ['算', '예산']] },
+          { word: '기계', hanja: '機械', parts: [['機', '틀 기'], ['械', '기계 계']],
+            meaning: '사람 대신 일을 해 주는 도구나 장치예요.',
+            fam: [['機', '기회'], ['械', '기계실']] },
+          { word: '문화', hanja: '文化', parts: [['文', '글월 문'], ['化', '될 화']],
+            meaning: '한 사회가 오랫동안 함께 지켜 온 생활 방식이에요.',
+            fam: [['文', '문학'], ['化', '변화']] },
+          { word: '의무', hanja: '義務', parts: [['義', '옳을 의'], ['務', '힘쓸 무']],
+            meaning: '반드시 해야 하는 일이에요.',
+            fam: [['義', '정의'], ['務', '업무']] },
+          { word: '선택', hanja: '選擇', parts: [['選', '가릴 선'], ['擇', '가릴 택']],
+            meaning: '여럿 가운데 마음에 드는 것을 골라 정하는 일이에요.',
+            fam: [['選', '선거'], ['擇', '택일']] },
+          { word: '요구', hanja: '要求', parts: [['要', '구할 요'], ['求', '구할 구']],
+            meaning: '상대에게 무엇을 해 달라고 청하는 일이에요.',
+            fam: [['要', '필요'], ['求', '구하다']] },
+          { word: '불만', hanja: '不滿', parts: [['不', '아니 불'], ['滿', '찰 만']],
+            meaning: '마음에 들지 않아 만족스럽지 않은 느낌이에요.',
+            fam: [['不', '불편'], ['滿', '만족']] }
+        ],
+        match: [
+          { word: '무인', meaning: '사람이 없이 기계가 스스로 일하는 것' },
+          { word: '계산', meaning: '물건값이 모두 얼마인지 따져 알아내는 일' },
+          { word: '문화', meaning: '한 사회가 오래 함께 지켜 온 생활 방식' },
+          { word: '의무', meaning: '반드시 해야 하는 일' },
+          { word: '선택', meaning: '여럿 가운데 마음에 드는 것을 골라 정함' },
+          { word: '요구', meaning: '상대에게 무엇을 해 달라고 청함' }
+        ],
+        debate: {
+          q: '무인 계산대에서도 팁을 주는 게 좋을까요?',
+          agree: [
+            '기계가 편리하게 도와줬으니 고마운 마음을 돈으로 보여 줄 수 있어요.',
+            '팁을 내는 사람도, 안 내는 사람도 자기 마음대로 고를 수 있어요.',
+            '기계를 만들고 관리하는 사람에게도 그 마음이 나누어질 수 있어요.'
+          ],
+          disagree: [
+            '사람이 해 준 일이 없는데 팁을 내면 억울해요.',
+            '화면에서 그냥 넘기려면 괜히 눈치가 보여서 불편해요.',
+            '팁은 사람이 해 준 서비스에 대한 고마움이니까 사람에게만 주는 게 맞아요.'
+          ]
+        }
+      }
+    ];
+
+    /* ============================================================
+       2. 상태
+       ============================================================ */
+    let cur = 0;
+    let currentTab = 'news';
+    const LS_DEBATE = 'chaean_debate_v1';
+    const LS_READ = 'chaean_news_state_v1';
+
+    function loadDebateStore() {
+      try { return JSON.parse(localStorage.getItem(LS_DEBATE) || '{}'); } catch (e) { return {}; }
+    }
+    function saveDebateStore(store) {
+      try { localStorage.setItem(LS_DEBATE, JSON.stringify(store)); } catch (e) {}
+    }
+
+    /* ============================================================
+       3. 탭 전환
+       ============================================================ */
+    const VIEWS = { news: 'view-news', vocab: 'view-vocab', match: 'view-match', debate: 'view-debate' };
+
+    function switchTab(name) {
+      currentTab = name;
+      Object.keys(VIEWS).forEach((k) => {
+        $(VIEWS[k]).classList.toggle('hidden', k !== name);
+        $('tab-' + k).classList.toggle('active', k === name);
+      });
+      hideTip();
+      if (name === 'match') requestAnimationFrame(drawMatchLines);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       4. 주제 전환
+       ============================================================ */
+    function onTopicChange(idx) {
+      if (isRecording()) stopRecording();
+      cur = Number(idx);
+      renderNews();
+      renderVocab();
+      initMatch();
+      renderDebate();
+      renderPrintSheet();
+      if (currentTab === 'match') requestAnimationFrame(drawMatchLines);
+    }
+
+    /* ============================================================
+       5. 뉴스 탭
+       ============================================================ */
+    function renderNews() {
+      const t = DATA[cur];
+      hideTip();
+      $('news-badge').textContent = t.badge;
+      $('news-title').textContent = t.title;
+      $('news-sub').textContent = t.sub;
+      $('news-summary').textContent = t.summary;
+      $('news-body').innerHTML = t.body.map((p) => '<p>' + p + '</p>').join('');
+      resetRecorder();
+      $('rec-note').textContent = '';
+    }
+
+    /* 말풍선 */
+    function hideTip() {
+      const tip = $('word-tip');
+      tip.classList.add('hidden');
+      document.querySelectorAll('.word.open').forEach((el) => el.classList.remove('open'));
+    }
+
+    function showTip(btn) {
+      const tip = $('word-tip');
+      tip.innerHTML = '<span class="tip-word">' + esc(btn.dataset.word) + '</span>' + esc(btn.dataset.tip);
+      tip.style.visibility = 'hidden';
+      tip.classList.remove('hidden');
+      tip.classList.remove('above');
+      const r = btn.getBoundingClientRect();
+      const tr = tip.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      let left = r.left + r.width / 2 - tr.width / 2;
+      left = Math.max(10, Math.min(left, vw - tr.width - 10));
+      let top = r.bottom + 10;
+      if (top + tr.height > vh - 10 && r.top - tr.height - 10 > 6) {
+        top = r.top - tr.height - 10;
+        tip.classList.add('above');
+      }
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+      const ax = Math.max(12, Math.min(r.left + r.width / 2 - left - 6, tr.width - 24));
+      tip.style.setProperty('--ax', ax + 'px');
+      tip.style.visibility = 'visible';
+      document.querySelectorAll('.word.open').forEach((el) => el.classList.remove('open'));
+      btn.classList.add('open');
+    }
+
+    /* ============================================================
+       6. 낭독 녹음 (MediaRecorder)
+       ============================================================ */
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedBlob = null;
+    let recTimerId = null;
+    let recStartedAt = 0;
+    let lastObjectUrl = null;
+    let recToken = 0;
+
+    function isRecording() {
+      return mediaRecorder && mediaRecorder.state === 'recording';
+    }
+
+    function fmtTime(ms) {
+      const total = Math.floor(ms / 1000);
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function setRecStatus(on, text) {
+      const pill = $('rec-status');
+      pill.classList.toggle('on', !!on);
+      $('rec-status-text').textContent = text;
+    }
+
+    function resetRecorder() {
+      recToken += 1;
+      if (recTimerId) { clearInterval(recTimerId); recTimerId = null; }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        try { mediaRecorder.stop(); } catch (e) {}
+      }
+      mediaRecorder = null;
+      audioChunks = [];
+      recordedBlob = null;
+      if (lastObjectUrl) { URL.revokeObjectURL(lastObjectUrl); lastObjectUrl = null; }
+      $('rec-time').textContent = '0:00';
+      $('rec-result').classList.add('hidden');
+      $('rec-audio').removeAttribute('src');
+      $('btn-rec').textContent = '⏺️ 녹음 시작';
+      setRecStatus(false, '아직 녹음 전');
+    }
+
+    function toggleRecording() {
+      if (isRecording()) stopRecording();
+      else startRecording();
+    }
+
+    async function startRecording() {
+      $('rec-note').textContent = '';
+      if (!window.isSecureContext) {
+        setRecStatus(false, '녹음을 쓸 수 없어요');
+        $('rec-note').textContent = '이렇게 열면 마이크를 쓸 수 없어요. 엄마나 아빠에게 알려 주세요. 대신 기사를 소리 내어 읽어 보는 건 그대로 할 수 있어요.';
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        $('rec-note').textContent = '이 브라우저에서는 녹음을 할 수 없어요. 엄마나 아빠에게 알려 주세요.';
+        return;
+      }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (err) {
+        setRecStatus(false, '마이크를 켤 수 없어요');
+        $('rec-note').textContent = '마이크를 쓸 수 없어요. 화면에 나오는 “마이크 허용”을 눌러 주세요. 그다음 다시 녹음 시작을 눌러 보세요.';
+        return;
+      }
+
+      audioChunks = [];
+      try {
+        mediaRecorder = new MediaRecorder(stream);
+      } catch (err) {
+        stream.getTracks().forEach((tr) => tr.stop());
+        $('rec-note').textContent = '이 브라우저에서는 녹음 기능을 쓸 수 없어요. 엄마나 아빠에게 알려 주세요.';
+        return;
+      }
+
+      const myToken = ++recToken;
+      mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach((tr) => tr.stop());
+        if (myToken !== recToken) return;  // 주제가 바뀌었거나 초기화된 뒤에 도착한 녹음은 버립니다
+        const mime = mediaRecorder.mimeType || 'audio/webm';
+        recordedBlob = new Blob(audioChunks, { type: mime });
+        const ext = mime.includes('mp4') || mime.includes('aac') ? 'm4a' : 'webm';
+        if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+        lastObjectUrl = URL.createObjectURL(recordedBlob);
+        $('rec-audio').src = lastObjectUrl;
+        const dl = $('dl-rec');
+        dl.href = lastObjectUrl;
+        dl.download = '채안_' + DATA[cur].title.replace(/\s+/g, '_') + '_낭독.' + ext;
+        $('rec-result').classList.remove('hidden');
+        if (recTimerId) { clearInterval(recTimerId); recTimerId = null; }
+        setRecStatus(false, '녹음 완료 · 다시 들어 보세요');
+        $('btn-rec').textContent = '🔁 다시 녹음';
+        $('rec-note').textContent = '잘 읽을 수 있었나요? 아래에서 들어 보고, 엄마에게 보내 보세요.';
+      };
+
+      try {
+        mediaRecorder.start();
+      } catch (err) {
+        $('rec-note').textContent = '녹음을 시작하지 못했어요. 잠시 뒤에 다시 해 보세요.';
+        return;
+      }
+
+      $('rec-result').classList.add('hidden');
+      $('btn-rec').textContent = '⏹️ 녹음 끝내기';
+      setRecStatus(true, '녹음 중이에요');
+      recStartedAt = Date.now();
+      $('rec-time').textContent = '0:00';
+      recTimerId = setInterval(() => {
+        $('rec-time').textContent = fmtTime(Date.now() - recStartedAt);
+      }, 200);
+    }
+
+    function stopRecording() {
+      if (recTimerId) { clearInterval(recTimerId); recTimerId = null; }
+      $('rec-time').textContent = fmtTime(Date.now() - recStartedAt);
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }
+
+    async function sendToMom() {
+      if (!recordedBlob) {
+        $('rec-note').textContent = '아직 녹음한 소리가 없어요. 먼저 녹음 시작을 눌러 보세요.';
+        return;
+      }
+      const t = DATA[cur];
+      const mime = recordedBlob.type || 'audio/webm';
+      const ext = mime.includes('mp4') || mime.includes('aac') ? 'm4a' : 'webm';
+      const fileName = '채안_' + t.title.replace(/\s+/g, '_') + '_낭독.' + ext;
+      const shareText = '엄마! "' + t.title + '" 기사를 소리 내어 읽었어요. 들어 보세요 💜';
+
+      let file = null;
+      try {
+        file = new File([recordedBlob], fileName, { type: mime });
+      } catch (e) {
+        file = null;
+      }
+
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        try {
+          await navigator.share({
+            title: "채안's 문해력 쑥쑥 뉴스 · 낭독",
+            text: shareText,
+            files: [file]
+          });
+          $('rec-note').textContent = '공유 창이 열렸어요. 카카오톡이나 문자를 골라 엄마에게 보내면 돼요.';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            $('rec-note').textContent = '보내기를 그만두었어요. 다시 보내고 싶으면 버튼을 눌러 주세요.';
+            return;
+          }
+          /* 공유가 안 되면 아래 저장 방식으로 넘어갑니다 */
+        }
+      }
+
+      $('dl-rec').click();
+      $('rec-note').textContent = '이 기기에서는 바로 공유가 안 돼요. 대신 음성 파일을 저장했어요. 저장한 파일을 카카오톡이나 문자로 엄마에게 보내 주세요.';
+    }
+
+    /* ============================================================
+       7. 단어장 탭
+       ============================================================ */
+    function renderVocab() {
+      const t = DATA[cur];
+      $('vocab-list').innerHTML = t.vocab.map((v) => {
+        const parts = v.parts.map((p) => '<span class="part"><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</span>').join('');
+        const fam = v.fam.map((f) => '<span class="fam-chip">' + esc(f[1]) + '<i>' + esc(f[0]) + '</i></span>').join('');
+        return '<div class="vocab-card">' +
+          '<div class="vc-top"><span class="vc-word">' + esc(v.word) + '</span><span class="vc-hanja">' + esc(v.hanja) + '</span></div>' +
+          '<div class="vc-parts">' + parts + '</div>' +
+          '<p class="vc-meaning">' + esc(v.meaning) + '</p>' +
+          '<div class="vc-fam"><span class="fam-label">이 한자가 들어간 말</span>' + fam + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    /* ============================================================
+       8. 단어매칭 게임 (SVG 화살표)
+       ============================================================ */
+    const match = { picked: null, matched: new Set(), wrong: 0, total: 0, locked: false };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initMatch() {
+      const t = DATA[cur];
+      match.picked = null;
+      match.matched = new Set();
+      match.wrong = 0;
+      match.locked = false;
+      match.total = t.match.length;
+
+      $('match-left').innerHTML = t.match.map((m, i) =>
+        '<button type="button" class="match-item left" data-key="k' + i + '" data-side="left" onclick="pickLeft(this)">' + esc(m.word) + '</button>'
+      ).join('');
+
+      const right = shuffle(t.match.map((m, i) => ({ key: 'k' + i, meaning: m.meaning })));
+      $('match-right').innerHTML = right.map((r) =>
+        '<button type="button" class="match-item right" data-key="' + r.key + '" data-side="right" onclick="pickRight(this)">' + esc(r.meaning) + '</button>'
+      ).join('');
+
+      $('match-total').textContent = String(match.total);
+      $('match-score').textContent = '0';
+      $('match-wrong').textContent = '0';
+      $('match-result').classList.add('hidden');
+      $('match-result').innerHTML = '';
+      $('match-hint').classList.remove('hidden');
+      $('match-svg').innerHTML = '';
+      requestAnimationFrame(drawMatchLines);
+    }
+
+    function pickLeft(el) {
+      if (match.locked || el.classList.contains('matched')) return;
+      document.querySelectorAll('.match-item.left.selected').forEach((n) => n.classList.remove('selected'));
+      el.classList.add('selected');
+      match.picked = { el: el, key: el.dataset.key };
+    }
+
+    function pickRight(el) {
+      if (match.locked || el.classList.contains('matched')) return;
+      if (!match.picked) {
+        el.classList.add('wrong');
+        setTimeout(() => el.classList.remove('wrong'), 430);
+        return;
+      }
+      const leftEl = match.picked.el;
+      if (el.dataset.key === match.picked.key) {
+        leftEl.classList.remove('selected');
+        leftEl.classList.add('matched');
+        el.classList.add('matched');
+        match.matched.add(el.dataset.key);
+        match.picked = null;
+        $('match-score').textContent = String(match.matched.size);
+        drawMatchLines();
+        if (match.matched.size === match.total) finishMatch();
+      } else {
+        match.wrong += 1;
+        $('match-wrong').textContent = String(match.wrong);
+        leftEl.classList.remove('selected');
+        [leftEl, el].forEach((n) => {
+          n.classList.add('wrong');
+          setTimeout(() => n.classList.remove('wrong'), 460);
+        });
+        match.picked = null;
+      }
+    }
+
+    function finishMatch() {
+      match.locked = true;
+      const box = $('match-result');
+      let msg = match.wrong === 0 ? '한 번도 틀리지 않고 모두 맞혔어요!' : '한 번 틀리고 모두 맞혔어요! 틀린 횟수는 ' + match.wrong + '번이에요.';
+      box.innerHTML =
+        '<div class="mr-title">🎉 축하해요, 다 이었어요!</div>' +
+        '<p>' + esc(msg) + ' 낱말 ' + match.total + '개를 모두 알아봤어요.</p>' +
+        '<button type="button" class="btn btn-primary" onclick="initMatch()">🔁 다시 하기</button>';
+      box.classList.remove('hidden');
+      $('match-hint').classList.add('hidden');
+      drawMatchLines();
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function drawMatchLines() {
+      const board = $('match-board');
+      const svg = $('match-svg');
+      if (!board || !svg) return;
+      const br = board.getBoundingClientRect();
+      if (br.width === 0 || br.height === 0) return;
+
+      const wpx = Math.round(br.width);
+      const hpx = Math.round(br.height);
+      svg.setAttribute('width', wpx);
+      svg.setAttribute('height', hpx);
+      svg.setAttribute('viewBox', '0 0 ' + wpx + ' ' + hpx);
+
+      let out = '<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">' +
+        '<path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs>';
+
+      match.matched.forEach((key) => {
+        const le = board.querySelector('.match-item.left[data-key="' + key + '"]');
+        const re = board.querySelector('.match-item.right[data-key="' + key + '"]');
+        if (!le || !re) return;
+        const a = le.getBoundingClientRect();
+        const b = re.getBoundingClientRect();
+        const x1 = a.right - br.left;
+        const y1 = a.top - br.top + a.height / 2;
+        const x2 = b.left - br.left;
+        const y2 = b.top - br.top + b.height / 2;
+        const dx = Math.max(16, (x2 - x1) * 0.45);
+        out += '<path class="match-line" d="M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2 +
+          '" fill="none" marker-end="url(#arw)"/>';
+        out += '<circle class="match-dot" cx="' + x1 + '" cy="' + y1 + '" r="4.5"/>';
+      });
+
+      svg.innerHTML = out;
+    }
+
+    /* ============================================================
+       9. 토론대장
+       ============================================================ */
+    let stance = {};
+
+    function renderDebate() {
+      const t = DATA[cur];
+      $('debate-q').textContent = t.debate.q;
+      $('agree-list').innerHTML = t.debate.agree.map((s) => '<li>' + esc(s) + '</li>').join('');
+      $('disagree-list').innerHTML = t.debate.disagree.map((s) => '<li>' + esc(s) + '</li>').join('');
+
+      const store = loadDebateStore();
+      const saved = store[t.id] || {};
+      stance[t.id] = saved.choice || null;
+      $('card-agree').classList.toggle('selected', stance[t.id] === 'agree');
+      $('card-disagree').classList.toggle('selected', stance[t.id] === 'disagree');
+      $('thought').value = saved.text || '';
+      $('debate-note').textContent = '';
+    }
+
+    function selectStance(v) {
+      const t = DATA[cur];
+      stance[t.id] = v;
+      $('card-agree').classList.toggle('selected', v === 'agree');
+      $('card-disagree').classList.toggle('selected', v === 'disagree');
+      persistDebate();
+    }
+
+    function persistDebate() {
+      const t = DATA[cur];
+      const store = loadDebateStore();
+      store[t.id] = { choice: stance[t.id] || null, text: $('thought').value };
+      saveDebateStore(store);
+      if ($('ps-write')) syncPrintInputs();
+    }
+
+    function debateText() {
+      const t = DATA[cur];
+      const pick = stance[t.id] ? (stance[t.id] === 'agree' ? '찬성' : '반대') : '아직 고르지 않음';
+      const thought = ($('thought').value || '').trim() || '(아직 쓰지 않음)';
+      return '[오늘의 토론] ' + t.debate.q + '\n' +
+        '내 입장: ' + pick + '\n' +
+        '내 생각: ' + thought;
+    }
+
+    async function sendDebate() {
+      const text = debateText();
+      const note = $('debate-note');
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "채안's 문해력 쑥쑥 뉴스 · 토론", text: text });
+          note.textContent = '공유 창이 열렸어요. 엄마를 골라 보내면 돼요.';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            note.textContent = '보내기를 그만두었어요. 다시 보내려면 버튼을 눌러 주세요.';
+            return;
+          }
+        }
+      }
+      const ok = await copyText(text);
+      note.textContent = ok
+        ? '이 기기에서는 바로 공유가 안 돼서 글로 복사했어요. 카카오톡이나 문자에 붙여 넣어 엄마에게 보내 보세요.'
+        : '복사도 잘 안 됐어요. 내 생각 칸의 글을 손으로 골라 복사해 주세요.';
+    }
+
+    async function copyDebate() {
+      const ok = await copyText(debateText());
+      $('debate-note').textContent = ok ? '내 생각을 복사했어요. 카카오톡에 붙여 넣어 보세요.' : '복사가 잘 안 됐어요. 글을 손으로 골라 복사해 주세요.';
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* ============================================================
+       9-1. 활동지 인쇄 (A4 1장)
+       ============================================================ */
+    const PS_ROWS = 7;          // 내 생각 적기 밑줄 개수
+    const PS_LINE_MM = 8.4;     // 밑줄 한 칸 높이
+
+    /* 글이 밑줄 칸을 넘는지 미리 재어 봅니다 (화면에 안 보여도 잴 수 있게) */
+    function psCountLines(text, fontPt, maxMm) {
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = (fontPt * 96 / 72) + 'px "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
+      const maxPx = maxMm * 96 / 25.4;
+      let lines = 0;
+      text.split('\n').forEach((para) => {
+        if (!para) { lines += 1; return; }
+        let cur = '';
+        let n = 1;
+        for (const ch of para) {
+          if (cur && ctx.measureText(cur + ch).width > maxPx) { n += 1; cur = ch; }
+          else cur += ch;
+        }
+        lines += n;
+      });
+      return lines;
+    }
+
+    function syncPrintInputs() {
+      const t = DATA[cur];
+      const choice = stance[t.id] || null;
+      const wrote = ($('thought').value || '').trim();
+
+      const a = $('ps-chk-agree');
+      const d = $('ps-chk-disagree');
+      a.classList.toggle('on', choice === 'agree');
+      d.classList.toggle('on', choice === 'disagree');
+      a.querySelector('i').textContent = choice === 'agree' ? '✔' : '';
+      d.querySelector('i').textContent = choice === 'disagree' ? '✔' : '';
+
+      const write = $('ps-write');
+      let rules = '';
+      for (let i = 0; i < PS_ROWS; i++) rules += '<div class="ps-rule"></div>';
+      write.innerHTML = rules + (wrote ? '<p class="ps-written">' + esc(wrote) + '</p>' : '');
+
+      const p = write.querySelector('.ps-written');
+      if (p) {
+        // 글이 길면 밑줄 칸 안(7줄)에 들어오도록 글씨를 조금 줄입니다
+        let pt = 10.2;
+        while (pt > 8 && psCountLines(wrote, pt, 180) > PS_ROWS) pt -= 0.4;
+        p.style.fontSize = pt.toFixed(1) + 'pt';
+      }
+    }
+
+    function renderPrintSheet() {
+      const t = DATA[cur];
+
+      $('ps-topic').textContent = t.menu;
+      $('ps-vocab-count').textContent = '낱말 ' + t.vocab.length + '개 · 한자 뜻과 쉬운 설명';
+
+      const cells = t.vocab.map((v) => {
+        const parts = v.parts.map((p) => '<b>' + esc(p[0]) + '</b> ' + esc(p[1])).join(' · ');
+        const fam = v.fam.map((f) => esc(f[1])).join(', ');
+        return '<div class="ps-vtop"><span class="ps-word">' + esc(v.word) + '</span><span class="ps-hanja">' + esc(v.hanja) + '</span></div>' +
+          '<div class="ps-parts">' + parts + '</div>' +
+          '<div class="ps-mean">' + esc(v.meaning) + '</div>' +
+          '<div class="ps-fam"><b>이 한자가 들어간 말</b> ' + fam + '</div>';
+      });
+
+      let rows = '';
+      for (let i = 0; i < cells.length; i += 2) {
+        rows += '<tr><td>' + cells[i] + '</td><td>' + (cells[i + 1] || '') + '</td></tr>';
+      }
+      $('ps-vocab').innerHTML = rows;
+
+      $('ps-q').textContent = t.debate.q;
+      $('ps-agree').innerHTML = t.debate.agree.map((s) => '<li>' + esc(s) + '</li>').join('');
+      $('ps-disagree').innerHTML = t.debate.disagree.map((s) => '<li>' + esc(s) + '</li>').join('');
+
+      syncPrintInputs();
+    }
+
+    function printWorksheet() {
+      renderPrintSheet();
+      const note = $('debate-note');
+      if (note) note.textContent = '인쇄 창이 열렸어요. 용지를 A4로 맞추면 활동지 한 장으로 나와요. 종이가 없으면 “PDF로 저장”을 골라도 좋아요.';
+      setTimeout(() => window.print(), 80);
+    }
+
+    /* ============================================================
+       10. 이벤트 연결 · 시작
+       ============================================================ */
+    document.addEventListener('click', (e) => {
+      const wordEl = e.target.closest ? e.target.closest('.word') : null;
+      if (wordEl) {
+        const tip = $('word-tip');
+        if (!tip.classList.contains('hidden') && wordEl.classList.contains('open')) hideTip();
+        else showTip(wordEl);
+        return;
+      }
+      if (!e.target.closest || !e.target.closest('#word-tip')) hideTip();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideTip();
+    });
+
+    document.addEventListener('scroll', hideTip, true);
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      hideTip();
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (currentTab === 'match') drawMatchLines(); }, 180);
+    });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => { if (currentTab === 'match') drawMatchLines(); }, 300);
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'thought') persistDebate();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest ? e.target.closest('.stance-card') : null;
+      if (card) {
+        e.preventDefault();
+        selectStance(card.id === 'card-agree' ? 'agree' : 'disagree');
+      }
+    });
+
+    function boot() {
+      const sel = $('topic-select');
+      sel.innerHTML = DATA.map((t, i) => '<option value="' + i + '">' + esc(t.menu) + '</option>').join('');
+      sel.value = '0';
+      sel.addEventListener('change', () => onTopicChange(sel.value));
+      renderNews();
+      renderVocab();
+      switchTab('news');
+      initMatch();
+      renderDebate();
+      renderPrintSheet();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  </script>
+</body>
+</html>
