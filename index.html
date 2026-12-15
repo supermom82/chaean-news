@@ -665,6 +665,100 @@
     .match-result p { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-sub); }
     .match-result .btn { margin-top: 13px; }
 
+    /* ================= 초성 퀴즈 ================= */
+    .ch-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ch-score {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 6px 13px;
+      white-space: nowrap;
+    }
+    .ch-score b { color: var(--accent); font-size: 14px; }
+
+    .ch-list { margin-top: 15px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+    @media (min-width: 640px) { .ch-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .ch-item {
+      min-width: 0;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .ch-item.ok { border-color: var(--done); background: var(--done-soft); }
+    .ch-item.ng { border-color: var(--warn); background: var(--warn-soft); animation: shake .42s ease; }
+    .ch-item.revealed { border-color: var(--line); background: var(--surface-muted); }
+
+    .ch-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ch-num {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--surface-muted);
+      color: var(--ink-faint);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ch-item.ok .ch-num { background: var(--done); color: #fff; }
+    .ch-badge {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--deep);
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 8px 13px;
+      letter-spacing: 0.08em;
+    }
+    .ch-item.ok .ch-badge { background: #fff; }
+    .ch-len {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-faint);
+      background: var(--surface-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .ch-item.ok .ch-len { background: #fff; }
+    .ch-mean { margin: 9px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-sub); line-height: 1.5; }
+    .ch-row { display: flex; gap: 8px; margin-top: 10px; }
+    .ch-input {
+      flex: 1 1 0;
+      width: 100%;
+      min-width: 0;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 17px;
+      padding: 10px 12px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .ch-input::placeholder {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-faint);
+    }
+    .ch-input:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(217, 93, 57, .16); }
+    .ch-input[disabled] { background: #fff; color: var(--ink); cursor: default; -webkit-text-fill-color: var(--ink); opacity: 1; }
+    .ch-btn { flex: 0 0 auto; padding: 10px 17px; font-size: 14px; }
+    .ch-fb { margin: 8px 0 0; font-size: 12.5px; font-weight: 800; line-height: 1.5; color: var(--ink-sub); }
+    .ch-fb.ok { color: var(--done); }
+    .ch-fb.ng { color: var(--warn); }
+    .ch-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
+
     /* ================= 토론대장 ================= */
     .debate-q {
       margin: 12px 0 0;
@@ -1012,7 +1106,7 @@
     <nav class="tab-nav" aria-label="학습 메뉴">
       <button type="button" id="tab-news" class="tab-btn active" onclick="switchTab('news')">뉴스</button>
       <button type="button" id="tab-vocab" class="tab-btn" onclick="switchTab('vocab')">단어장</button>
-      <button type="button" id="tab-match" class="tab-btn" onclick="switchTab('match')">단어매칭</button>
+      <button type="button" id="tab-match" class="tab-btn" onclick="switchTab('match')">퀴즈도전</button>
       <button type="button" id="tab-debate" class="tab-btn" onclick="switchTab('debate')">토론대장</button>
     </nav>
   </header>
@@ -1093,6 +1187,24 @@
         <p class="match-hint" id="match-hint">모두 이으면 축하 메시지가 나와요!</p>
 
         <div id="match-result" class="match-result hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <div class="ch-head">
+          <div>
+            <h2 class="card-title">🔤 초성 퀴즈</h2>
+            <p class="card-desc">초성만 보고 오늘의 낱말을 맞혀 보세요. 글자 수와 쉬운 뜻이 힌트예요.</p>
+          </div>
+          <div class="ch-score">맞춘 개수 <b id="quiz-score">0</b> / <span id="quiz-total">0</span></div>
+        </div>
+
+        <div id="quiz-list" class="ch-list"></div>
+
+        <div class="ch-actions">
+          <button type="button" class="btn btn-quiet" onclick="initQuiz()">🔁 다시 풀기</button>
+        </div>
+
+        <div id="quiz-result" class="match-result hidden" role="status" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1181,7 +1293,7 @@
     <div class="ps-foot">채안's 문해력 쑥쑥 뉴스 · 하루 한 편 읽고 생각하는 힘을 키워요</div>
   </div>
 
-  <footer class="app-foot">채안이의 문해력 쑥쑥 뉴스 · 매일 조금씩 읽는 힘이 자라요</footer>
+  <footer class="app-foot">© 2026 supermom82. All rights reserved.</footer>
 
   <div id="word-tip" class="word-tip hidden" role="tooltip"></div>
 
@@ -1386,6 +1498,7 @@
       renderNews();
       renderVocab();
       initMatch();
+      initQuiz();
       renderDebate();
       renderPrintSheet();
       if (currentTab === 'match') requestAnimationFrame(drawMatchLines);
@@ -1842,6 +1955,149 @@
     }
 
     /* ============================================================
+       8-1. 초성 퀴즈 (단어장 낱말로 문제를 만든다)
+       ============================================================ */
+    const CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+
+    /* 한글 음절에서 초성만 뽑아요 (예: 무인 → ㅁㅇ) */
+    function choseong(word) {
+      let out = '';
+      for (const ch of String(word)) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) out += CHO[Math.floor((code - 0xAC00) / 588)];
+        else out += ch;
+      }
+      return out;
+    }
+
+    function hangulCount(word) {
+      let n = 0;
+      for (const ch of String(word)) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) n += 1;
+      }
+      return n || String(word).length;
+    }
+
+    const quiz = { solved: new Set(), tries: {}, total: 0 };
+
+    function initQuiz() {
+      const t = DATA[cur];
+      quiz.solved = new Set();
+      quiz.tries = {};
+      quiz.total = t.vocab.length;
+
+      $('quiz-list').innerHTML = t.vocab.map((v, i) =>
+        '<div class="ch-item" id="ch-' + i + '">' +
+          '<div class="ch-top">' +
+            '<span class="ch-num">' + (i + 1) + '</span>' +
+            '<span class="ch-badge">' + esc(choseong(v.word)) + '</span>' +
+            '<span class="ch-len">' + hangulCount(v.word) + '글자</span>' +
+          '</div>' +
+          '<p class="ch-mean">' + esc(v.meaning) + '</p>' +
+          '<div class="ch-row">' +
+            '<input type="text" class="ch-input" id="ch-in-' + i + '" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="낱말을 적어 보세요" aria-label="' + (i + 1) + '번 초성 ' + esc(choseong(v.word)) + ' 낱말 답" />' +
+            '<button type="button" class="btn btn-primary ch-btn" id="ch-btn-' + i + '">확인</button>' +
+          '</div>' +
+          '<p class="ch-fb" id="ch-fb-' + i + '" role="status" aria-live="polite"></p>' +
+        '</div>'
+      ).join('');
+
+      t.vocab.forEach((v, i) => {
+        const input = $('ch-in-' + i);
+        const btn = $('ch-btn-' + i);
+        if (btn) btn.addEventListener('click', () => checkQuiz(i));
+        if (!input) return;
+        input.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          if (e.isComposing || e.keyCode === 229) return;
+          e.preventDefault();
+          checkQuiz(i);
+        });
+      });
+
+      $('quiz-total').textContent = String(quiz.total);
+      $('quiz-score').textContent = '0';
+      $('quiz-result').classList.add('hidden');
+      $('quiz-result').innerHTML = '';
+    }
+
+    function checkQuiz(i) {
+      const t = DATA[cur];
+      const v = t.vocab[i];
+      const item = $('ch-' + i);
+      const input = $('ch-in-' + i);
+      const btn = $('ch-btn-' + i);
+      const fb = $('ch-fb-' + i);
+      if (!v || !item || !input || !fb) return;
+      if (item.classList.contains('ok') || item.classList.contains('revealed')) return;
+
+      const val = (input.value || '').replace(/\s+/g, '');
+      if (!val) {
+        fb.className = 'ch-fb';
+        fb.textContent = '답을 적고 확인을 눌러 보세요.';
+        input.focus();
+        return;
+      }
+
+      if (val === v.word) {
+        item.classList.remove('ng');
+        item.classList.add('ok');
+        quiz.solved.add(i);
+        input.value = v.word;
+        input.disabled = true;
+        if (btn) btn.disabled = true;
+        fb.className = 'ch-fb ok';
+        fb.textContent = '정답이에요! ‘' + v.word + '’' + (v.hanja ? ' (' + v.hanja + ')' : '');
+        $('quiz-score').textContent = String(quiz.solved.size);
+        if (quiz.solved.size === quiz.total) finishQuiz();
+        else focusNextQuiz(i);
+        return;
+      }
+
+      quiz.tries[i] = (quiz.tries[i] || 0) + 1;
+
+      if (quiz.tries[i] >= 2) {
+        item.classList.remove('ng');
+        item.classList.add('revealed');
+        input.value = v.word;
+        input.disabled = true;
+        if (btn) btn.disabled = true;
+        fb.className = 'ch-fb ng';
+        fb.textContent = '정답은 ‘' + v.word + '’이에요. 뜻을 다시 읽고 기억해 두세요.';
+        return;
+      }
+
+      item.classList.remove('ng');
+      void item.offsetWidth;
+      item.classList.add('ng');
+      setTimeout(() => item.classList.remove('ng'), 480);
+      fb.className = 'ch-fb ng';
+      fb.textContent = '아쉬워요. 초성과 뜻을 다시 보고 한 번 더 써 보세요.';
+      input.select();
+    }
+
+    function focusNextQuiz(i) {
+      const total = quiz.total;
+      for (let k = 1; k <= total; k++) {
+        const j = (i + k) % total;
+        if (quiz.solved.has(j)) continue;
+        const next = $('ch-in-' + j);
+        if (next && !next.disabled) { next.focus(); return; }
+      }
+    }
+
+    function finishQuiz() {
+      const box = $('quiz-result');
+      box.innerHTML =
+        '<div class="mr-title">🎉 초성 퀴즈 완성!</div>' +
+        '<p>낱말 ' + quiz.total + '개를 모두 맞혔어요. 이제 낱말의 뜻도 자신 있게 말할 수 있어요.</p>' +
+        '<button type="button" class="btn btn-primary" onclick="initQuiz()">🔁 다시 풀기</button>';
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ============================================================
        9. 토론대장
        ============================================================ */
     let stance = {};
@@ -2074,6 +2330,7 @@
       renderVocab();
       switchTab('news');
       initMatch();
+      initQuiz();
       renderDebate();
       renderPrintSheet();
     }
