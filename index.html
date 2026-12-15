@@ -7,53 +7,33 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="문해력 쑥쑥 뉴스" />
-  <meta name="theme-color" content="#7C3AED" />
+  <meta name="theme-color" content="#FAF7F2" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
 
     :root {
-      --bg: #FAF7FF;
+      --bg: #FAF7F2;
       --surface: #FFFFFF;
-      --surface-muted: #F3EEFF;
-      --ink: #2E1065;
-      --ink-sub: #6B5B8F;
-      --ink-faint: #9C8FC0;
-      --line: #DDD6FE;
-      --accent: #7C3AED;
-      --accent-soft: #EDE9FE;
-      --deep: #4C1D95;
-      --done: #16A34A;
-      --done-soft: #DCFCE7;
-      --warn: #DC2626;
-      --warn-soft: #FEF2F2;
-      --tip-bg: #4C1D95;
-      --tip-ink: #FFFFFF;
-      --shadow: 0 2px 12px rgba(76, 29, 149, 0.07);
-      --shadow-lg: 0 10px 30px rgba(76, 29, 149, 0.16);
+      --surface-muted: #F2ECE3;
+      --ink: #24211E;
+      --ink-sub: #6E665E;
+      --ink-faint: #A39A90;
+      --line: #E6DFD5;
+      --accent: #D95D39;
+      --accent-soft: #FCECE7;
+      --deep: #A8431F;
+      --done: #3A7D5C;
+      --done-soft: #E8F3ED;
+      --warn: #C1381F;
+      --warn-soft: #FDECE8;
+      --tip-bg: #4A2E22;
+      --tip-ink: #FDF6F1;
+      --shadow: 0 2px 12px rgba(36, 33, 30, 0.05);
+      --shadow-lg: 0 10px 30px rgba(36, 33, 30, 0.13);
       --radius: 18px;
       --radius-sm: 13px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #140F23;
-        --surface: #1F1834;
-        --surface-muted: #2A2147;
-        --ink: #F4F0FF;
-        --ink-sub: #BEAEDD;
-        --ink-faint: #8E7FB5;
-        --line: #3B2D63;
-        --accent: #A78BFA;
-        --accent-soft: #2E2352;
-        --deep: #C9B8FF;
-        --done: #34D399;
-        --done-soft: #10301F;
-        --warn: #F87171;
-        --warn-soft: #33161A;
-        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-        --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.45);
-      }
-    }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -94,13 +74,13 @@
       height: 44px;
       flex-shrink: 0;
       border-radius: 14px;
-      background: linear-gradient(140deg, #A78BFA, var(--accent));
+      background: linear-gradient(140deg, #F0A882, var(--accent));
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+      box-shadow: 0 4px 12px rgba(217, 93, 57, 0.28);
     }
 
     .brand-text { min-width: 0; }
@@ -138,7 +118,7 @@
       appearance: none;
       display: block;
       width: 100%;
-      background: var(--surface) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='M1.6 1.6 7.5 7.5 13.4 1.6' fill='none' stroke='%237C3AED' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+      background: var(--surface) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='M1.6 1.6 7.5 7.5 13.4 1.6' fill='none' stroke='%23D95D39' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
       border: 2px solid var(--accent);
       border-radius: 999px;
       color: var(--deep);
@@ -149,7 +129,7 @@
       text-overflow: ellipsis;
       outline: none;
       cursor: pointer;
-      box-shadow: 0 3px 12px rgba(124, 58, 237, 0.13);
+      box-shadow: 0 3px 12px rgba(217, 93, 57, 0.13);
       letter-spacing: -0.01em;
     }
     .topic-select:focus { box-shadow: 0 0 0 4px var(--accent-soft); }
@@ -183,7 +163,7 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+      box-shadow: 0 4px 12px rgba(217, 93, 57, 0.3);
     }
 
     /* ================= 레이아웃 ================= */
@@ -232,21 +212,44 @@
     }
 
     /* ================= 뉴스 ================= */
+    /* 제목은 두 줄로 나누고 둘째 줄에만 코랄 컬러 (바탕색 없음) */
     .article-title {
       margin: 12px 0 0;
       font-family: 'Jua', 'Noto Sans KR', sans-serif;
       font-weight: 400;
-      font-size: 26px;
-      line-height: 1.32;
-      color: var(--deep);
+      font-size: 27px;
+      line-height: 1.34;
+      color: var(--ink);
       letter-spacing: -0.02em;
     }
+    .article-title .tl { display: block; }
+    .article-title .tl-2 { color: var(--accent); }
+    @media (min-width: 640px) {
+      .article-title { font-size: 31px; }
+    }
     .article-sub {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       font-size: 14px;
       font-weight: 700;
       color: var(--ink-sub);
       line-height: 1.55;
+    }
+
+    /* 기사 그림 (모바일·데스크톱 모두 16:9) */
+    .article-figure {
+      margin: 16px 0 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-muted);
+      line-height: 0;
+    }
+    .article-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
     }
 
     .summary-box {
@@ -282,6 +285,21 @@
       word-break: keep-all;
     }
     .article-body p:last-child { margin-bottom: 0; }
+
+    /* 본문 소제목: 바탕색 없이 볼드 + 산뜻한 컬러만 */
+    .article-body h3.article-subhead {
+      margin: 26px 0 10px;
+      padding: 0;
+      background: none;
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      font-size: 19.5px;
+      line-height: 1.42;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .article-body h3.article-subhead:nth-of-type(even) { color: var(--done); }
+    .article-body > h3.article-subhead:first-child { margin-top: 0; }
 
     .word {
       font: inherit;
@@ -342,7 +360,7 @@
       display: block;
       font-size: 11px;
       font-weight: 900;
-      color: #D8CCFF;
+      color: #F6CFBC;
       margin-bottom: 2px;
       letter-spacing: .02em;
     }
@@ -399,7 +417,7 @@
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
+      box-shadow: 0 4px 14px rgba(217, 93, 57, 0.28);
     }
     .btn-primary:hover { background: var(--deep); }
     .btn-quiet {
@@ -411,7 +429,7 @@
     .btn-done {
       background: var(--done);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.26);
+      box-shadow: 0 4px 14px rgba(58, 125, 92, 0.26);
     }
     .btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
 
@@ -591,7 +609,7 @@
     .match-item.selected {
       border-color: var(--accent);
       background: var(--accent-soft);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, .18);
+      box-shadow: 0 0 0 3px rgba(217, 93, 57, .18);
     }
     .match-item.matched {
       border-color: var(--done);
@@ -786,7 +804,7 @@
     .ps-brand {
       font-family: 'Jua', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif;
       font-size: 10pt;
-      color: #5B21B6;
+      color: #A8431F;
       letter-spacing: 0.01em;
       white-space: nowrap;
     }
@@ -824,7 +842,7 @@
       gap: 2mm;
       margin: 0 0 1.5mm;
       padding: 0.6mm 0 0.6mm 2.4mm;
-      border-left: 1.5mm solid #7C3AED;
+      border-left: 1.5mm solid #D95D39;
       font-size: 11.6pt;
       font-weight: 900;
       color: #111;
@@ -844,12 +862,12 @@
     }
     .ps-vtop { display: flex; align-items: baseline; gap: 1.8mm; }
     .ps-word { font-size: 11.4pt; font-weight: 900; color: #111; }
-    .ps-hanja { font-size: 10pt; font-weight: 700; color: #5B21B6; letter-spacing: 0.08em; }
+    .ps-hanja { font-size: 10pt; font-weight: 700; color: #A8431F; letter-spacing: 0.08em; }
     .ps-parts { margin-top: 0.6mm; font-size: 8.2pt; font-weight: 700; color: #374151; }
-    .ps-parts b { color: #7C3AED; font-weight: 900; }
+    .ps-parts b { color: #D95D39; font-weight: 900; }
     .ps-mean { margin-top: 0.6mm; font-size: 8.6pt; color: #1F2937; word-break: keep-all; }
     .ps-fam { margin-top: 0.6mm; font-size: 8.2pt; color: #4B5563; word-break: keep-all; }
-    .ps-fam b { color: #7C3AED; font-weight: 900; }
+    .ps-fam b { color: #D95D39; font-weight: 900; }
 
     .ps-q {
       display: flex;
@@ -858,14 +876,14 @@
       padding: 2mm 3mm;
       border: 1pt solid #374151;
       border-radius: 1.6mm;
-      background: #F5F0FF;
+      background: #FBEEE8;
     }
     .ps-q-label {
       flex: none;
       font-size: 8pt;
       font-weight: 900;
-      color: #5B21B6;
-      border: 0.7pt solid #7C3AED;
+      color: #A8431F;
+      border: 0.7pt solid #D95D39;
       border-radius: 999px;
       padding: 0.2mm 2mm;
     }
@@ -979,7 +997,7 @@
   <header class="app-header">
     <div class="head-inner">
       <div class="brand">
-        <div class="brand-icon">💜</div>
+        <div class="brand-icon">🍓</div>
         <div class="brand-text">
           <h1>채안's 문해력 쑥쑥 뉴스</h1>
           <p>하루 한 편, 읽고 · 낭독하고 · 생각해요</p>
@@ -1007,6 +1025,10 @@
         <span id="news-badge" class="badge"></span>
         <h2 id="news-title" class="article-title"></h2>
         <p id="news-sub" class="article-sub"></p>
+
+        <figure id="news-figure" class="article-figure hidden">
+          <img id="news-image" src="" alt="" width="1280" height="720" decoding="async" />
+        </figure>
 
         <div class="summary-box">
           <span class="sb-label">한 줄 요약</span>
@@ -1186,7 +1208,10 @@
         menu: '주제 01 - 무인 계산대에도 팁을 줘야 할까요?',
         badge: '주제 01 · 경제 / 문화',
         title: '무인 계산대에도 팁을 줘야 할까요?',
+        titleLines: ['무인 계산대에도', '팁을 줘야 할까요?'],
         sub: '직원이 없는 기계가 팁을 달라고 하면 어떻게 해야 할까요?',
+        image: 'images/self-checkout.png',
+        imageAlt: '밝은 가게 안에서 손님을 기다리는 무인 계산대와 탄산수 병, 카드 결제기',
         summary: '직원이 없는 무인 계산대 화면에 팁 버튼이 뜨면서, 기계에도 팁을 줘야 하는지 논란이 커지고 있어요.',
         body: [
           '미국의 한 공항에서 손님이 ' + w('무인', '사람이 없이 기계가 스스로 일을 하는 것이에요.') + ' 계산대로 탄산수를 사려다가 뜻밖의 화면을 보았습니다. 물건값을 ' + w('계산', '물건값이 모두 얼마인지 따져서 알아내는 일이에요.') + '하는 화면에 \'팁을 남기시겠습니까?\'라는 버튼이 뜬 거예요. 물건을 대신 찍어 준 직원이 없는데도 기계가 팁을 ' + w('요구', '상대에게 무엇을 해 달라고 청하는 일이에요.') + '하자 손님은 당황할 수밖에 없었습니다.',
@@ -1241,6 +1266,81 @@
             '사람이 해 준 일이 없는데 팁을 내면 억울합니다.',
             '화면에서 그냥 넘기려면 괜히 눈치가 보여서 불편해요.',
             '팁은 사람이 해 준 서비스에 대한 고마움이니 사람에게만 주는 것이 맞습니다.'
+          ]
+        }
+      },
+      {
+        id: 'strawberry',
+        menu: '주제 02 - 봄에 나던 딸기가 어떻게 겨울 과일이 됐을까?',
+        badge: '주제 02 · 과학 / 경제',
+        title: '봄에 나던 딸기가 어떻게 겨울 과일이 됐을까?',
+        titleLines: ['봄에 나던 딸기가', '어떻게 겨울 과일이 됐을까?'],
+        sub: '봄에만 맛보던 딸기가 겨울 과일이 된 비밀을 알아볼까요?',
+        image: 'images/strawberry-winter.png',
+        imageAlt: '눈 덮인 겨울 들판 너머 따뜻한 비닐하우스 안에서 빨갛게 익은 딸기들',
+        summary: '원래 봄 과일이던 딸기가 비닐하우스와 국산 품종 ‘설향’, LED 기술 덕분에 달콤한 겨울 과일로 바뀌었어요.',
+        body: [
+          '겨울이 되면 마트 과일 코너마다 새빨간 딸기가 가득 놓입니다. 그런데 원래 딸기는 겨울이 아니라 5~6월 봄에 따 먹던 과일이었어요. 추운 한겨울에 우리가 달콤한 딸기를 마음껏 먹을 수 있게 된 비결은 무엇일까요?',
+          {
+            sub: '더위보다 겨울을 좋아하는 딸기',
+            p: '비밀은 ' + w('비닐하우스', '비닐을 씌운 커다란 온실이에요. 추운 겨울에도 식물이 자랄 만큼 따뜻하게 지켜 줘요.') + '와 딸기의 성격에 있어요. 딸기는 23도가 넘는 더위를 싫어해서, 오히려 추운 겨울에 보일러로 알맞은 온도를 맞춰 주는 비닐하우스에서 더 튼튼하게 자랍니다. 농촌진흥청 연구에서도 겨울 딸기가 봄 딸기보다 ' + w('당도', '단맛의 정도예요. 숫자가 높을수록 더 달아요.') + '가 높고 신맛은 덜한 것으로 나타났어요. 게다가 겨울에는 다른 과일이 적고 연말 케이크에 올리기도 좋아 인기가 더욱 높아요.'
+          },
+          {
+            sub: '일본 품종에서 우리 딸기 ‘설향’으로',
+            p: '예전에는 우리나라에서 기르는 딸기의 90%가 일본 ' + w('품종', '같은 식물 가운데 성질이 조금씩 다른 갈래를 말해요.') + '이라, 매년 30억 원이 넘는 ' + w('로열티', '다른 사람의 기술이나 품종을 빌려 쓸 때 그 대가로 내는 돈이에요.') + '를 일본에 내야 했습니다. 하지만 2005년 충청남도 ' + w('농업기술원', '농사 기술을 연구하고 새로운 품종을 만드는 곳이에요.') + '이 추위와 병에 강한 ' + w('국산', '우리나라에서 만들거나 기른 것이에요.') + ' 품종 ‘설향’을 개발하면서 상황이 크게 바뀌었어요. 덕분에 국산 딸기 비율은 2005년 9.2%에서 2021년 96.3%까지 높아졌습니다.'
+          },
+          {
+            sub: '수확을 앞당긴 농업 기술',
+            p: '겨울 딸기는 11월에 가장 비싸기 때문에 농부들은 첫 ' + w('출하', '농사에서 기른 것을 시장에 내보내는 일이에요.') + ' 시기를 앞당기려고 애씁니다. 보통 11월 말에 첫 ' + w('수확', '농사지은 것을 거두어들이는 일이에요.') + '을 하지만, 강릉 등지에서는 부족한 겨울 햇빛을 LED 조명으로 ' + w('보충', '모자라는 것을 더 채워 넣는 일이에요.') + '해 11월 중순에 일찍 출하하기도 했어요. 우리가 먹는 달콤한 겨울 딸기 한 팩에는 자연의 한계를 ' + w('극복', '어려움이나 힘든 점을 이겨 내는 것이에요.') + '하려는 농부와 연구자들의 땀방울이 담겨 있습니다.'
+          }
+        ],
+        vocab: [
+          { word: '모종', hanja: '苗種', parts: [['苗', '모 묘'], ['種', '씨 종']],
+            meaning: '옮겨 심으려고 잠시 키워 둔 어린 식물이에요.',
+            fam: [['苗', '묘목'], ['種', '종류']] },
+          { word: '품종', hanja: '品種', parts: [['品', '물건 품'], ['種', '씨 종']],
+            meaning: '같은 식물이나 동물 가운데 성질이 조금씩 다른 갈래예요.',
+            fam: [['品', '상품'], ['種', '종류']] },
+          { word: '당도', hanja: '糖度', parts: [['糖', '엿 당'], ['度', '법도 도']],
+            meaning: '단맛의 정도예요. 숫자가 높을수록 더 달아요.',
+            fam: [['糖', '설탕'], ['度', '온도']] },
+          { word: '출하', hanja: '出荷', parts: [['出', '날 출'], ['荷', '짐 하']],
+            meaning: '농사에서 기른 것을 시장에 내보내는 일이에요.',
+            fam: [['出', '출구'], ['荷', '하역']] },
+          { word: '농업', hanja: '農業', parts: [['農', '농사 농'], ['業', '일 업']],
+            meaning: '땅을 이용해 곡식이나 채소를 기르는 일이에요.',
+            fam: [['農', '농사'], ['業', '산업']] },
+          { word: '극복', hanja: '克服', parts: [['克', '이길 극'], ['服', '옷 복']],
+            meaning: '어려움이나 힘든 점을 이겨 내는 것이에요.',
+            fam: [['克', '극기'], ['服', '의복']] },
+          { word: '국산', hanja: '國産', parts: [['國', '나라 국'], ['産', '낳을 산']],
+            meaning: '우리나라에서 만들거나 기른 것이에요.',
+            fam: [['國', '국가'], ['産', '생산']] },
+          { word: '보충', hanja: '補充', parts: [['補', '기울 보'], ['充', '채울 충']],
+            meaning: '모자라는 것을 더 채워 넣는 일이에요.',
+            fam: [['補', '보조'], ['充', '충전']] }
+        ],
+        match: [
+          { word: '모종', meaning: '옮겨 심으려고 키워 둔 어린 식물' },
+          { word: '품종', meaning: '성질이 조금씩 다른 식물의 갈래' },
+          { word: '당도', meaning: '단맛의 정도' },
+          { word: '출하', meaning: '기른 것을 시장에 내보내는 일' },
+          { word: '농업', meaning: '땅을 이용해 곡식이나 채소를 기르는 일' },
+          { word: '극복', meaning: '어려움을 이겨 내는 것' },
+          { word: '국산', meaning: '우리나라에서 만들거나 기른 것' },
+          { word: '보충', meaning: '모자라는 것을 더 채워 넣는 일' }
+        ],
+        debate: {
+          q: '기술 덕분에 1년 내내 딸기를 먹을 수 있는 것은 좋을까요?',
+          agree: [
+            '겨울에도 딸기를 먹을 수 있어서 생일이나 케이크에 올리기 좋아요.',
+            '농부들이 더 많이 팔 수 있어서 농사짓는 사람에게도 도움이 됩니다.',
+            '먹고 싶을 때 언제든 고를 수 있으니 장보는 즐거움도 커졌어요.'
+          ],
+          disagree: [
+            '제철에 난 과일이 맛도 좋고 값도 더 싸요.',
+            '겨울 딸기는 11월에 가장 비싸서 사 먹기 부담스러울 때가 있어요.',
+            '계절마다 다른 과일을 기다렸다 먹는 즐거움도 있어요.'
           ]
         }
       }
@@ -1298,10 +1398,34 @@
       const t = DATA[cur];
       hideTip();
       $('news-badge').textContent = t.badge;
-      $('news-title').textContent = t.title;
+
+      /* 제목: 첫 줄은 먹색, 둘째 줄은 코랄 컬러 */
+      const lines = t.titleLines || [t.title];
+      $('news-title').innerHTML = lines.map((line, i) =>
+        '<span class="tl' + (i > 0 ? ' tl-2' : '') + '">' + esc(line) + '</span>'
+      ).join('');
+
       $('news-sub').textContent = t.sub;
+
+      /* 기사 그림 */
+      const fig = $('news-figure');
+      const img = $('news-image');
+      if (t.image) {
+        img.src = t.image;
+        img.alt = t.imageAlt || '';
+        fig.classList.remove('hidden');
+      } else {
+        img.removeAttribute('src');
+        img.alt = '';
+        fig.classList.add('hidden');
+      }
+
       $('news-summary').textContent = t.summary;
-      $('news-body').innerHTML = t.body.map((p) => '<p>' + p + '</p>').join('');
+      $('news-body').innerHTML = t.body.map((b) =>
+        (typeof b === 'string')
+          ? '<p>' + b + '</p>'
+          : '<h3 class="article-subhead">' + esc(b.sub) + '</h3><p>' + b.p + '</p>'
+      ).join('');
       resetRecorder();
       $('rec-note').textContent = '';
     }
