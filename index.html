@@ -1054,8 +1054,8 @@
     <!-- ==================== 단어매칭 ==================== -->
     <section id="view-match" class="view hidden">
       <div class="card">
-        <h2 class="card-title">🎯 낱말과 뜻을 화살표로 이어 보세요</h2>
-        <p class="card-desc">왼쪽 낱말을 먼저 누르고, 이어서 오른쪽 뜻을 누르면 화살표가 그려져요.</p>
+        <h2 class="card-title">🎯 낱말과 뜻을 선으로 이어 보세요</h2>
+        <p class="card-desc">왼쪽 낱말을 먼저 누르고, 이어서 오른쪽 뜻을 누르면 선이 그려져요.</p>
 
         <div class="score-row">
           <div class="score-pill">맞춘 개수 <b id="match-score">0</b> / <span id="match-total">0</span></div>
@@ -1522,7 +1522,7 @@
     }
 
     /* ============================================================
-       8. 단어매칭 게임 (SVG 화살표)
+       8. 단어매칭 게임 (SVG 연결선 + 양끝 점)
        ============================================================ */
     const match = { picked: null, matched: new Set(), wrong: 0, total: 0, locked: false };
 
