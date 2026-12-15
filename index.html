@@ -1384,6 +1384,7 @@
       $('rec-audio').removeAttribute('src');
       $('btn-rec').textContent = '⏺️ 녹음 시작';
       setRecStatus(false, '아직 녹음 전');
+      $('rec-note').textContent = '';  // 주제를 바꿨을 때 지난 안내 문구가 남지 않게 합니다
     }
 
     function toggleRecording() {
