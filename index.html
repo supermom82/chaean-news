@@ -1349,6 +1349,7 @@
     let recStartedAt = 0;
     let lastObjectUrl = null;
     let recToken = 0;
+    let recordedFileName = '';
 
     function isRecording() {
       return mediaRecorder && mediaRecorder.state === 'recording';
@@ -1376,6 +1377,7 @@
       mediaRecorder = null;
       audioChunks = [];
       recordedBlob = null;
+      recordedFileName = '';
       if (lastObjectUrl) { URL.revokeObjectURL(lastObjectUrl); lastObjectUrl = null; }
       $('rec-time').textContent = '0:00';
       $('rec-result').classList.add('hidden');
@@ -1387,6 +1389,56 @@
     function toggleRecording() {
       if (isRecording()) stopRecording();
       else startRecording();
+    }
+
+    /* 녹음 파일 형식은 브라우저마다 달라서, 가장 잘 열리는 형식부터 차례로 확인합니다.
+       (아이폰 사파리·안드로이드 크롬에서 모두 열리는 mp4/m4a를 가장 먼저 봅니다) */
+    const REC_MIME_CANDIDATES = [
+      'audio/mp4',
+      'audio/mp4;codecs=mp4a.40.2',
+      'audio/aac',
+      'audio/ogg;codecs=opus',
+      'audio/webm;codecs=opus',
+      'audio/webm'
+    ];
+
+    function pickRecMime() {
+      try {
+        if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+        for (let i = 0; i < REC_MIME_CANDIDATES.length; i++) {
+          if (MediaRecorder.isTypeSupported(REC_MIME_CANDIDATES[i])) return REC_MIME_CANDIDATES[i];
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    /* 'audio/mp4;codecs=mp4a.40.2' → 'audio/mp4' : 공유할 때 안드로이드가 codecs 글자를 싫어합니다 */
+    function cleanMimeOf(mime) {
+      const base = String(mime || '').split(';')[0].trim().toLowerCase();
+      return base || 'audio/webm';
+    }
+
+    function extOfMime(mime) {
+      const base = cleanMimeOf(mime);
+      if (base === 'audio/mp4' || base === 'audio/aac' || base === 'audio/x-m4a') return 'm4a';
+      if (base === 'audio/ogg') return 'ogg';
+      return 'webm';
+    }
+
+    function safeTitleForFile(title) {
+      const cleaned = String(title || '').replace(/[^\w가-힣\s-]/g, '').trim().replace(/\s+/g, '_');
+      return cleaned || '낭독';
+    }
+
+    function stampNow(ms) {
+      const d = new Date(ms);
+      const p = (n) => String(n).padStart(2, '0');
+      return p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
+    }
+
+    /* 채안_무인_계산대에도_팁을_줘야_할까요_1215_1645_낭독.m4a 처럼 매번 다른 이름을 만듭니다 */
+    function makeRecFileName(title, mime, ms) {
+      return '채안_' + safeTitleForFile(title) + '_' + stampNow(ms || Date.now()) + '_낭독.' + extOfMime(mime);
     }
 
     async function startRecording() {
@@ -1410,12 +1462,20 @@
       }
 
       audioChunks = [];
+      recordedFileName = '';
+      const pickedMime = pickRecMime();
       try {
-        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder = pickedMime ? new MediaRecorder(stream, { mimeType: pickedMime }) : new MediaRecorder(stream);
       } catch (err) {
-        stream.getTracks().forEach((tr) => tr.stop());
-        $('rec-note').textContent = '이 브라우저에서는 녹음 기능을 쓸 수 없어요. 엄마나 아빠에게 알려 주세요.';
-        return;
+        /* 형식 지정이 거부되면 브라우저 기본 형식으로 한 번 더 시도합니다 */
+        mediaRecorder = null;
+        try {
+          mediaRecorder = new MediaRecorder(stream);
+        } catch (err2) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          $('rec-note').textContent = '이 브라우저에서는 녹음 기능을 쓸 수 없어요. 엄마나 아빠에게 알려 주세요.';
+          return;
+        }
       }
 
       const myToken = ++recToken;
@@ -1423,15 +1483,15 @@
       mediaRecorder.onstop = () => {
         stream.getTracks().forEach((tr) => tr.stop());
         if (myToken !== recToken) return;  // 주제가 바뀌었거나 초기화된 뒤에 도착한 녹음은 버립니다
-        const mime = mediaRecorder.mimeType || 'audio/webm';
+        const mime = mediaRecorder.mimeType || (recordedBlob && recordedBlob.type) || 'audio/webm';
         recordedBlob = new Blob(audioChunks, { type: mime });
-        const ext = mime.includes('mp4') || mime.includes('aac') ? 'm4a' : 'webm';
+        recordedFileName = makeRecFileName(DATA[cur].title, mime, Date.now());
         if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
         lastObjectUrl = URL.createObjectURL(recordedBlob);
         $('rec-audio').src = lastObjectUrl;
         const dl = $('dl-rec');
         dl.href = lastObjectUrl;
-        dl.download = '채안_' + DATA[cur].title.replace(/\s+/g, '_') + '_낭독.' + ext;
+        dl.download = recordedFileName;
         $('rec-result').classList.remove('hidden');
         if (recTimerId) { clearInterval(recTimerId); recTimerId = null; }
         setRecStatus(false, '녹음 완료 · 다시 들어 보세요');
@@ -1471,13 +1531,17 @@
       }
       const t = DATA[cur];
       const mime = recordedBlob.type || 'audio/webm';
-      const ext = mime.includes('mp4') || mime.includes('aac') ? 'm4a' : 'webm';
-      const fileName = '채안_' + t.title.replace(/\s+/g, '_') + '_낭독.' + ext;
+      const cleanMime = mime.split(';')[0].trim() || 'audio/webm';
+      const fileName = recordedFileName || makeRecFileName(t.title, cleanMime, Date.now());
       const shareText = '엄마! "' + t.title + '" 기사를 소리 내어 읽었어요. 들어 보세요 💜';
+
+      const dl = $('dl-rec');
+      if (lastObjectUrl) dl.href = lastObjectUrl;
+      dl.download = fileName;
 
       let file = null;
       try {
-        file = new File([recordedBlob], fileName, { type: mime });
+        file = new File([recordedBlob], fileName, { type: cleanMime });
       } catch (e) {
         file = null;
       }
@@ -1500,8 +1564,13 @@
         }
       }
 
-      $('dl-rec').click();
-      $('rec-note').textContent = '이 기기에서는 바로 공유가 안 돼요. 대신 음성 파일을 저장했어요. 저장한 파일을 카카오톡이나 문자로 엄마에게 보내 주세요.';
+      dl.click();
+      const ua = navigator.userAgent || '';
+      if (ua.indexOf('KAKAOTALK') !== -1) {
+        $('rec-note').textContent = '카카오톡 안에서 열면 바로 공유가 막힐 수 있어요. ⋮ 메뉴 → 다른 브라우저(Chrome)로 열기를 해 보시거나, 저장된 파일을 카톡으로 보내 주세요.';
+      } else {
+        $('rec-note').textContent = '이 브라우저에서는 바로 공유가 지원되지 않아 음성 파일을 저장했어요. 저장한 파일을 카카오톡이나 문자로 엄마에게 보내 주세요.';
+      }
     }
 
     /* ============================================================
