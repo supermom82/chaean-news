@@ -510,6 +510,69 @@
       padding: 0 2px;
     }
 
+    /* ================= 👍 이번 주 낭독 도전 (주 3회 엄지척) ================= */
+    /* 대본 바로 위에 놓여, 낭독을 마칠 때마다 👍를 눌러 엄마에게 알리는 카드입니다. */
+    .thumb-card {
+      margin-top: 16px;
+      background: #FFFCF8;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 14px 13px;
+    }
+    .thumb-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .thumb-title {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: var(--deep);
+    }
+    .thumb-sub { font-size: 12px; font-weight: 500; color: var(--ink-faint); }
+    .thumb-row { margin-top: 11px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .thumb-btn {
+      -webkit-appearance: none; appearance: none;
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+      padding: 9px 4px 7px;
+      border: 1.6px dashed var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink-faint);
+      cursor: pointer;
+      transition: transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .thumb-btn .tb-emoji {
+      font-size: 24px;
+      line-height: 1.15;
+      filter: grayscale(1);
+      opacity: .55;
+      transition: filter .15s ease, opacity .15s ease, transform .15s ease;
+    }
+    .thumb-btn .tb-label { font-size: 12px; font-weight: 700; letter-spacing: .01em; }
+    .thumb-btn:active { transform: scale(.96); }
+    .thumb-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+    .thumb-btn.done { background: var(--accent-soft); border: 1.6px solid var(--accent); color: var(--deep); }
+    .thumb-btn.done .tb-emoji { filter: none; opacity: 1; transform: scale(1.08); }
+    .thumb-btn.done .tb-label { color: var(--accent); }
+    /* 3회를 모두 채우면 초록으로 바뀌어 한눈에 축하가 보입니다. */
+    .thumb-card.all-done .thumb-btn.done { background: var(--done-soft); border-color: var(--done); }
+    .thumb-card.all-done .thumb-btn.done .tb-label { color: var(--done); }
+    .thumb-card.all-done .thumb-title { color: var(--done); }
+    .thumb-foot { margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .thumb-share {
+      -webkit-appearance: none; appearance: none;
+      border: 1.4px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-sub);
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .thumb-share:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .thumb-share:disabled { opacity: .45; cursor: default; }
+    .thumb-msg { flex: 1 1 100%; font-size: 11.5px; font-weight: 600; line-height: 1.55; color: var(--ink-sub); }
+    .thumb-msg:empty { display: none; }
+
     /* ================= 단어장 ================= */
     .vocab-list { margin-top: 16px; display: grid; gap: 12px; }
     @media (min-width: 720px) { .vocab-list { grid-template-columns: 1fr 1fr; } }
@@ -1193,6 +1256,30 @@
       <div class="card dlg-card">
         <h2 class="card-title">🎭 오늘의 낱말 낭독 대본</h2>
         <p class="card-desc">아래의 대본을 실감나게 낭독해볼까요?</p>
+
+        <!-- 👍 이번 주 낭독 도전 (주 3회 엄지척 + 카톡 공유) -->
+        <div id="thumb-card" class="thumb-card">
+          <div class="thumb-head">
+            <span id="thumb-title" class="thumb-title">👍 이번 주 낭독 도전 (0 / 3)</span>
+            <span class="thumb-sub">낭독을 마칠 때마다 👍를 눌러 엄마에게 알려 주세요.</span>
+          </div>
+          <div id="thumb-row" class="thumb-row" role="group" aria-label="이번 주 낭독 엄지척">
+            <button type="button" class="thumb-btn" data-round="1" aria-pressed="false" onclick="tapThumb(1)">
+              <span class="tb-emoji" aria-hidden="true">👍</span><span class="tb-label">1회</span>
+            </button>
+            <button type="button" class="thumb-btn" data-round="2" aria-pressed="false" onclick="tapThumb(2)">
+              <span class="tb-emoji" aria-hidden="true">👍</span><span class="tb-label">2회</span>
+            </button>
+            <button type="button" class="thumb-btn" data-round="3" aria-pressed="false" onclick="tapThumb(3)">
+              <span class="tb-emoji" aria-hidden="true">👍</span><span class="tb-label">3회</span>
+            </button>
+          </div>
+          <div class="thumb-foot">
+            <button type="button" id="thumb-share" class="thumb-share" onclick="shareThumb()" disabled>📤 엄마에게 알리기</button>
+            <span id="thumb-msg" class="thumb-msg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
         <div id="dlg-lines" class="dlg-lines"></div>
       </div>
 
@@ -1609,6 +1696,7 @@
       cur = Number(idx);
       renderNews();
       renderDialogue();
+      renderThumb();
       renderVocab();
       initMatch();
       initQuiz();
@@ -1963,6 +2051,163 @@
           '<div class="vc-fam"><span class="fam-label">이 한자가 들어간 말</span>' + fam + '</div>' +
         '</div>';
       }).join('');
+    }
+
+    /* ============================================================
+       7-2. 👍 이번 주 낭독 도전 (주 3회 엄지척 + 카톡 공유)
+       ============================================================ */
+    const LS_THUMB = 'chaean_thumb_v1';
+    const THUMB_GOAL = 3;
+
+    /* 이번 주(월요일 시작)를 나타내는 열쇠 — 주가 바뀌면 0/3부터 다시 시작합니다. */
+    function thumbWeekKey() {
+      const now = new Date();
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+      const p = (n) => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+
+    function loadThumbStore() {
+      try {
+        const store = JSON.parse(localStorage.getItem(LS_THUMB) || '{}');
+        return (store && typeof store === 'object') ? store : {};
+      } catch (e) { return {}; }
+    }
+    function saveThumbStore(store) {
+      try { localStorage.setItem(LS_THUMB, JSON.stringify(store)); } catch (e) {}
+    }
+
+    /* 주제(기사)마다 따로 저장합니다. 07-2 기록 = { 주제 id: { week: '2026-12-14', count: 2 } } */
+    function thumbCount(topicId) {
+      const rec = loadThumbStore()[topicId];
+      if (!rec || rec.week !== thumbWeekKey()) return 0;
+      const n = Number(rec.count) || 0;
+      return Math.max(0, Math.min(THUMB_GOAL, n));
+    }
+    function setThumbCount(topicId, count) {
+      const store = loadThumbStore();
+      store[topicId] = { week: thumbWeekKey(), count: count };
+      saveThumbStore(store);
+    }
+
+    function renderThumb() {
+      const t = DATA[cur];
+      const count = thumbCount(t.id);
+      $('thumb-card').classList.toggle('all-done', count >= THUMB_GOAL);
+      $('thumb-title').textContent = '👍 이번 주 낭독 도전 (' + count + ' / ' + THUMB_GOAL + ')';
+      document.querySelectorAll('#thumb-row .thumb-btn').forEach((btn) => {
+        const done = Number(btn.dataset.round) <= count;
+        btn.classList.toggle('done', done);
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+      });
+      $('thumb-share').disabled = count === 0;
+    }
+
+    function thumbShareText(count) {
+      const t = DATA[cur];
+      if (count >= THUMB_GOAL) {
+        return '엄마! 채안이 "' + t.title + '" 이번 주 낱말낭독 3번 모두 완료했어요 👍🎉';
+      }
+      return '엄마! 채안이 오늘 "' + t.title + '" 낱말낭독 ' + count + '/3회 완료했어요 👍';
+    }
+
+    /* 클릭 이벤트 핸들러 안에서 곱바로 불러야 브라우저가 공유 창(카카오톡 선택)을 열어 줍니다. */
+    function openThumbShare(count) {
+      const text = thumbShareText(count);
+      const msg = $('thumb-msg');
+      msg.textContent = '';
+
+      if (navigator.share) {
+        let p = null;
+        try {
+          p = navigator.share({
+            title: "채안's 문해력 쑥쑥 뉴스 · 낭독 체크",
+            text: text
+          });
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            msg.textContent = '공유를 그만두었어요. 다시 알리려면 📤 엄마에게 알리기를 눌러 주세요.';
+            return;
+          }
+          copyThumbText(text);
+          return;
+        }
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            msg.textContent = '공유 창이 열렸어요. 카카오톡을 골라 엄마에게 보내면 돼요.';
+          }).catch((err) => {
+            if (err && err.name === 'AbortError') {
+              msg.textContent = '공유를 그만두었어요. 다시 알리려면 📤 엄마에게 알리기를 눌러 주세요.';
+              return;
+            }
+            copyThumbText(text);
+          });
+        } else {
+          msg.textContent = '공유 창이 열렸어요. 카카오톡을 골라 엄마에게 보내면 돼요.';
+        }
+        return;
+      }
+
+      copyThumbText(text);
+    }
+
+    function copyThumbText(text) {
+      const done = () => {
+        $('thumb-msg').textContent = '공유 창이 안 열려서 문구를 복사했어요. 카카오톡에 붙여 넣어 엄마에게 보내 주세요.';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          if (fallbackCopy(text)) done(); else $('thumb-msg').textContent = text;
+        });
+        return;
+      }
+      if (fallbackCopy(text)) done(); else $('thumb-msg').textContent = text;
+    }
+
+    /* 클립보드 API가 막힌 인앱 브라우저를 위한 예전 방식 복사 */
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function tapThumb(round) {
+      const t = DATA[cur];
+      const count = thumbCount(t.id);
+
+      if (round <= count) {
+        /* 이미 찍은 엄지척을 다시 누르면 그 회차부터 취소합니다. (실수 되돌리기) */
+        setThumbCount(t.id, round - 1);
+        renderThumb();
+        $('thumb-msg').textContent = '👍 ' + round + '회 체크를 풀었어요.';
+        return;
+      }
+
+      setThumbCount(t.id, round);
+      renderThumb();
+      /* 클릭 핸들러에서 바로 공유해야 공유 창이 뜨므로 여기서 이어서 부릅니다. */
+      openThumbShare(round);
+    }
+
+    function shareThumb() {
+      const count = thumbCount(DATA[cur].id);
+      if (count === 0) {
+        $('thumb-msg').textContent = '아직 엄지척이 없어요. 낭독을 마치고 1회 👍를 먼저 눌러 주세요.';
+        return;
+      }
+      openThumbShare(count);
     }
 
     /* ============================================================
@@ -2465,6 +2710,7 @@
       sel.addEventListener('change', () => onTopicChange(sel.value));
       renderNews();
       renderDialogue();
+      renderThumb();
       renderVocab();
       switchTab('news');
       initMatch();
