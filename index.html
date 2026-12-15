@@ -551,7 +551,6 @@
     }
     .match-line { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; fill: none; opacity: 0; animation: lineIn .3s ease forwards; }
     #match-svg .match-dot { fill: var(--accent); }
-    #match-svg marker path { fill: var(--accent); }
     @keyframes lineIn { to { opacity: 1; } }
 
     .match-col { display: flex; flex-direction: column; gap: 9px; }
@@ -1626,8 +1625,7 @@
       svg.setAttribute('height', hpx);
       svg.setAttribute('viewBox', '0 0 ' + wpx + ' ' + hpx);
 
-      let out = '<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">' +
-        '<path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs>';
+      let out = '';
 
       match.matched.forEach((key) => {
         const le = board.querySelector('.match-item.left[data-key="' + key + '"]');
@@ -1641,8 +1639,9 @@
         const y2 = b.top - br.top + b.height / 2;
         const dx = Math.max(16, (x2 - x1) * 0.45);
         out += '<path class="match-line" d="M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2 +
-          '" fill="none" marker-end="url(#arw)"/>';
+          '" fill="none"/>';
         out += '<circle class="match-dot" cx="' + x1 + '" cy="' + y1 + '" r="4.5"/>';
+        out += '<circle class="match-dot" cx="' + x2 + '" cy="' + y2 + '" r="4.5"/>';
       });
 
       svg.innerHTML = out;
