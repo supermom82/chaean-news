@@ -3005,9 +3005,9 @@
       if (j === item.answer) {
         box.classList.remove('ng');
         box.classList.add('ok');
+        Array.prototype.forEach.call(box.querySelectorAll('.mcq-choice'), (b) => { b.classList.remove('wrong'); b.disabled = true; });
         btn.classList.add('correct');
         mcq.solved.add(i);
-        Array.prototype.forEach.call(box.querySelectorAll('.mcq-choice'), (b) => { b.disabled = true; });
         fb.className = 'mcq-fb ok';
         fb.textContent = '정답이에요! ' + (item.explain || '');
         $('mcq-score').textContent = String(mcq.solved.size);
