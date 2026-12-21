@@ -1049,6 +1049,64 @@
     .ch-fb.ng { color: var(--warn); }
     .ch-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
 
+    /* ================= 내용 이해 문제 ================= */
+    .mcq-list { margin-top: 15px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+    @media (min-width: 640px) { .mcq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .mcq-item {
+      min-width: 0;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .mcq-item.ok { border-color: var(--done); background: var(--done-soft); }
+    .mcq-item.ng { border-color: var(--warn); background: var(--warn-soft); animation: shake .42s ease; }
+    .mcq-item.revealed { border-color: var(--line); background: var(--surface-muted); }
+
+    .mcq-q {
+      display: flex; align-items: flex-start; gap: 8px;
+      margin: 0;
+      font-size: 14.5px; font-weight: 800; line-height: 1.55;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .mcq-q .ch-num { margin-top: 2px; }
+    .mcq-item.ok .ch-num { background: var(--done); color: #fff; }
+    .mcq-choices { margin-top: 10px; display: grid; gap: 7px; }
+    .mcq-choice {
+      display: flex; align-items: flex-start; gap: 8px;
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px; font-weight: 600; line-height: 1.5;
+      color: var(--ink-sub);
+      text-align: left;
+      word-break: keep-all;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .mcq-choice:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-soft); }
+    .mcq-choice .mcq-num {
+      width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px;
+      border-radius: 50%;
+      background: var(--surface-muted); color: var(--ink-faint);
+      font-size: 11px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mcq-choice.correct { border-color: var(--done); background: var(--done-soft); color: var(--ink); }
+    .mcq-choice.correct .mcq-num { background: var(--done); color: #fff; }
+    .mcq-choice.wrong { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+    .mcq-choice.wrong .mcq-num { background: var(--warn); color: #fff; }
+    .mcq-choice[disabled] { cursor: default; }
+    .mcq-fb { margin: 8px 0 0; font-size: 12.5px; font-weight: 800; line-height: 1.5; color: var(--ink-sub); }
+    .mcq-fb.ok { color: var(--done); }
+    .mcq-fb.ng { color: var(--warn); }
+
     /* ================= 토론대장 ================= */
     .debate-q {
       margin: 12px 0 0;
@@ -1560,6 +1618,25 @@
 
     <!-- ==================== 단어매칭 ==================== -->
     <section id="view-match" class="view hidden">
+      <!-- 내용 이해 문제 (문제 배열이 있는 주제에서만 보입니다) -->
+      <div class="card hidden" id="comp-card">
+        <div class="ch-head">
+          <div>
+            <h2 class="card-title">❓ 내용 이해 문제</h2>
+            <p class="card-desc">오늘의 뉴스를 잘 읽었는지 보기에서 알맞은 답을 골라 보세요.</p>
+          </div>
+          <div class="ch-score">맞춘 개수 <b id="mcq-score">0</b> / <span id="mcq-total">0</span></div>
+        </div>
+
+        <div id="mcq-list" class="mcq-list"></div>
+
+        <div class="ch-actions">
+          <button type="button" class="btn btn-quiet" onclick="initMcq()">🔁 다시 풀기</button>
+        </div>
+
+        <div id="mcq-result" class="match-result hidden" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="card">
         <h2 class="card-title">🎯 낱말과 뜻을 선으로 이어 보세요</h2>
         <p class="card-desc">왼쪽 낱말을 먼저 누르고, 이어서 오른쪽 뜻을 누르면 선이 그려져요.</p>
@@ -1920,6 +1997,108 @@
             '계절마다 다른 과일을 기다렸다 먹는 즐거움도 있어요.'
           ]
         }
+      },
+      {
+        id: 'export-top4',
+        menu: '주제 03 - 마른오징어 팔던 나라에서 수출 4위까지!',
+        badge: '주제 03 · 경제 / 역사',
+        title: '마른오징어 팔던 나라에서 수출 4위까지!',
+        titleLines: ['마른오징어 팔던 나라에서', '수출 4위까지!'],
+        sub: '가난했던 나라가 어떻게 세계 4위 수출 대국이 되었을까요?',
+        image: 'images/export-top4.png',
+        imageAlt: '따뜻한 햇살 아래 맑은 바다와 항구, 컨테이너를 가득 싣고 떠나는 수출 컨테이너선과 하늘을 날아가는 화물기',
+        summary: '부산항에서 마른오징어를 싣고 떠난 낡은 배 한 척에서 시작해, 반도체와 K-제품을 세계에 파는 수출 대국이 된 이야기예요.',
+        body: [
+          '아주 옛날, 부산항에서 마른오징어를 가득 실은 낡은 배 한 척이 홍콩으로 떠났습니다. 우리나라가 처음으로 다른 나라와 물건을 사고파는 ' + w('무역', '나라와 나라가 서로 필요한 물건을 사고파는 거래예요.') + '을 하러 보낸 배였어요. 그땐 트럭조차 없어서 소달구지에 짐을 실어 날랐을 만큼 가난했지만, 이제 우리나라는 세계에서 4번째로 물건을 많이 파는 ' + w('수출', '우리나라에서 만든 물건을 다른 나라에 내다 파는 일이에요.') + ' 대국이 되었습니다.',
+          '나라가 부자가 된 비결은 1960년대부터 힘껏 키운 수출 덕분입니다. 가난했던 시절을 이겨 내기 위해 나라가 물건을 만들어 파는 ' + w('기업', '물건을 만들거나 서비스를 제공하며 이익을 내는 회사예요.') + '들의 세금을 깎아 주고 돈도 빌려주며 아낌없이 ' + w('지원', '어려운 일을 잘 해낼 수 있도록 힘이나 돈을 보태 도와주는 일이에요.') + '해 주었어요. 기업들이 밤낮으로 열심히 물건을 만들어 외국에 내다 팔면서 우리나라의 수출은 눈 깜짝할 사이에 늘어났습니다.',
+          '외국에 파는 ' + w('제품', '공장에서 원료를 가공하여 만들어 낸 물건이에요.') + '도 점점 똑똑해졌습니다. 처음에는 옷이나 가발처럼 손으로 만드는 물건이 많았지만, 차츰 뛰어난 ' + w('기술', '물건을 더 잘 만들고 문제를 똑똑하게 해결하는 방법이에요.') + '을 길러 튼튼한 배와 자동차, 텔레비전을 만들기 시작했어요. 요즘에는 인공지능(AI)에 꼭 들어가는 반도체와 컴퓨터 부품, 그리고 K-화장품과 과자, 약까지 세계 사람들이 줄을 서서 사 갑니다.',
+          '하지만 앞으로 더 잘해야 할 숙제도 남아 있어요. 지금 우리나라 수출의 절반 가까이를 반도체 하나가 책임지고 있어서, 만약 반도체가 안 팔리면 나라 ' + w('경제', '돈을 벌고 쓰며 나라와 집안의 살림을 꾸려 가는 일이에요.') + ' 전체가 흔들릴 수 있거든요. 또 필요한 물건을 사 오는 ' + w('수입', '다른 나라에서 만든 물건이나 재료를 사 오는 일이에요.') + '보다 수출을 많이 해서 기업이 돈을 버는 것만큼, 우리 동네 가게와 집안 살림도 함께 넉넉해져야 합니다. 여러 가지 좋은 물건을 골고루 잘 만드는 나라가 되는 것이 앞으로의 숙제입니다.'
+        ],
+        vocab: [
+          { word: '무역', hanja: '貿易', parts: [['貿', '무역할 무'], ['易', '바꿀 역']],
+            meaning: '나라와 나라가 서로 필요한 물건을 사고파는 거래예요.',
+            fam: [['貿', '무역업'], ['易', '교역']] },
+          { word: '수출', hanja: '輸出', parts: [['輸', '보낼 수'], ['出', '날 출']],
+            meaning: '우리나라에서 만든 물건을 다른 나라에 내다 파는 일이에요.',
+            fam: [['輸', '수송'], ['出', '출구']] },
+          { word: '기업', hanja: '企業', parts: [['企', '꾀할 기'], ['業', '일 업']],
+            meaning: '물건을 만들거나 서비스를 제공하며 이익을 내는 회사예요.',
+            fam: [['企', '기획'], ['業', '산업']] },
+          { word: '지원', hanja: '支援', parts: [['支', '받칠 지'], ['援', '도울 원']],
+            meaning: '어려운 일을 잘 해낼 수 있도록 힘이나 돈을 보태 도와주는 일이에요.',
+            fam: [['支', '지지'], ['援', '응원']] },
+          { word: '제품', hanja: '製品', parts: [['製', '지을 제'], ['品', '물건 품']],
+            meaning: '공장에서 원료를 가공하여 만들어 낸 물건이에요.',
+            fam: [['製', '제작'], ['品', '상품']] },
+          { word: '기술', hanja: '技術', parts: [['技', '재주 기'], ['術', '재주 술']],
+            meaning: '물건을 더 잘 만들고 문제를 똑똑하게 해결하는 방법이에요.',
+            fam: [['技', '기능'], ['術', '예술']] },
+          { word: '경제', hanja: '經濟', parts: [['經', '지날 경'], ['濟', '건질 제']],
+            meaning: '돈을 벌고 쓰며 나라와 집안의 살림을 꾸려 가는 일이에요.',
+            fam: [['經', '경험'], ['濟', '구제']] },
+          { word: '수입', hanja: '輸入', parts: [['輸', '보낼 수'], ['入', '들 입']],
+            meaning: '다른 나라에서 만든 물건이나 재료를 사 오는 일이에요.',
+            fam: [['輸', '수송'], ['入', '입구']] }
+        ],
+        /* 🎭 오늘의 낱말 8개를 모두 넣은 2인 대본 (낭독용) */
+        dialogue: {
+          lines: [
+            { who: '채안', tone: 'kid',
+              parts: ['엄마, 아주 옛날에 부산항에서 마른오징어를 가득 실은 배가 홍콩으로 떠났다면서요? 우리나라가 처음으로 ', W('무역'), '을 하러 보낸 배래요!'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['맞아. 그땐 트럭도 없어서 소달구지로 짐을 날랐을 만큼 가난했는데, 이제는 세계 4위 ', W('수출'), ' 대국이 되었단다.'] },
+            { who: '채안', tone: 'kid',
+              parts: ['어떻게 그렇게 됐어요? 1960년대부터 수출을 많이 키웠다던데요.'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['나라가 물건을 만드는 ', W('기업'), '들의 세금을 깎아 주고 돈도 빌려주며 아낌없이 ', W('지원'), '해 준 덕분이지.'] },
+            { who: '채안', tone: 'kid',
+              parts: ['외국에 파는 ', W('제품'), '도 점점 좋아졌어요? 요즘은 반도체도 판다고 들었어요.'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['그래. 뛰어난 ', W('기술'), '을 길러 배와 자동차, 텔레비전을 만들었고, 이제는 반도체와 K-화장품까지 팔고 있단다.'] },
+            { who: '채안', tone: 'kid',
+              parts: ['하지만 반도체가 안 팔리면 나라 ', W('경제'), '가 흔들릴 수도 있대요. 필요한 걸 사 오는 ', W('수입'), '보다 수출을 많이 해도 우리 살림이 함께 넉넉해져야 하고요.'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['맞아. 여러 가지 좋은 물건을 골고루 잘 만드는 나라가 되는 게 앞으로의 숙제란다.'] }
+          ]
+        },
+        match: [
+          { word: '무역', meaning: '나라와 나라가 물건을 사고파는 거래' },
+          { word: '수출', meaning: '우리나라 물건을 다른 나라에 내다 파는 일' },
+          { word: '기업', meaning: '물건을 만들거나 서비스하며 이익을 내는 회사' },
+          { word: '지원', meaning: '어려운 일을 잘하도록 힘이나 돈을 보태 주는 일' },
+          { word: '제품', meaning: '공장에서 원료를 가공해 만들어 낸 물건' },
+          { word: '기술', meaning: '물건을 더 잘 만들고 문제를 해결하는 방법' },
+          { word: '경제', meaning: '돈을 벌고 쓰며 나라와 집안 살림을 꾸리는 일' },
+          { word: '수입', meaning: '다른 나라 물건이나 재료를 사 오는 일' }
+        ],
+        /* ❓ 내용 이해 문제 (객관식) — 초성 퀴즈·낱말 잇기와 함께 퀴즈도전 탭에 나옵니다 */
+        quiz: [
+          { q: '우리나라가 처음으로 다른 나라와 물건을 사고파는 무역을 하러 보낸 배에는 무엇이 가득 실려 있었나요?',
+            choices: ['반도체', '자동차', '마른오징어', '옷과 가발'], answer: 2,
+            explain: '아주 옛날 부산항에서 마른오징어를 가득 실은 낡은 배가 홍콩으로 떠났어요.' },
+          { q: '가난했던 시절, 나라가 물건을 만들어 파는 기업들을 어떻게 도와주었나요?',
+            choices: ['외국 물건만 사 오게 했어요', '세금을 깎아 주고 돈도 빌려주었어요', '공장을 모두 쉬게 했어요', '트럭을 모두 가져갔어요'], answer: 1,
+            explain: '나라가 기업들의 세금을 깎아 주고 돈도 빌려주며 아낌없이 지원해 주었어요.' },
+          { q: '요즘 우리나라 수출의 절반 가까이를 책임지고 있는 물건은 무엇인가요?',
+            choices: ['마른오징어', '가발', '텔레비전', '반도체'], answer: 3,
+            explain: '인공지능(AI)에 꼭 들어가는 반도체가 우리나라 수출의 절반 가까이를 책임지고 있어요.' },
+          { q: '앞으로 우리나라가 꼭 해내야 할 숙제로 알맞은 것은 무엇인가요?',
+            choices: ['반도체 하나만 더 많이 팔기', '수입만 많이 하기', '여러 가지 좋은 물건을 골고루 잘 만드는 나라가 되기', '옷과 가발만 만들기'], answer: 2,
+            explain: '반도체에만 기대지 않고 여러 가지 물건을 골고루 잘 만드는 나라가 되어야 해요.' }
+        ],
+        debate: {
+          q: '한 가지 물건(반도체)만 아주 많이 파는 게 좋을까요, 아니면 여러 가지 물건을 골고루 파는 게 좋을까요?',
+          agree: [
+            '반도체처럼 우리가 가장 잘 만드는 물건에 힘을 모으면 세계에서 1등을 더 쉽게 지킬 수 있어요.',
+            '잘 만드는 물건 하나가 나라 이름을 널리 알려 세계 사람들이 찾아오게 만들 수 있습니다.',
+            '여러 물건을 한꺼번에 만들면 돈과 사람이 나뉘어서 어느 것도 잘 만들기 어려워요.'
+          ],
+          disagree: [
+            '반도체가 안 팔리면 나라 경제 전체가 한꺼번에 흔들릴 수 있어 위험해요.',
+            '여러 가지 물건을 골고루 팔면 한 가지가 힘들 때 다른 물건이 나라 살림을 도와줄 수 있어요.',
+            '갑자기 유행이 바뀌거나 값이 떨어져도 여러 물건이 있으면 견딜 힘이 생깁니다.'
+          ]
+        }
       }
     ];
 
@@ -2001,6 +2180,7 @@
       renderVocab();
       initMatch();
       initQuiz();
+      initMcq();
       renderDebate();
       renderPrintSheet();
       if (currentTab === 'match') requestAnimationFrame(drawMatchLines);
@@ -2770,6 +2950,106 @@
     }
 
     /* ============================================================
+       8-2. 내용 이해 문제 (주제에 quiz 배열이 있을 때만 보입니다)
+       ============================================================ */
+    const MCQ_MARKS = ['①', '②', '③', '④', '⑤'];
+    const mcq = { solved: new Set(), tries: {}, total: 0 };
+
+    function initMcq() {
+      const t = DATA[cur];
+      const items = Array.isArray(t.quiz) ? t.quiz : [];
+      const card = $('comp-card');
+      mcq.solved = new Set();
+      mcq.tries = {};
+      mcq.total = items.length;
+
+      if (!items.length) {
+        card.classList.add('hidden');
+        $('mcq-list').innerHTML = '';
+        $('mcq-result').classList.add('hidden');
+        $('mcq-result').innerHTML = '';
+        return;
+      }
+      card.classList.remove('hidden');
+
+      $('mcq-list').innerHTML = items.map((item, i) =>
+        '<div class="mcq-item" id="mcq-' + i + '">' +
+          '<p class="mcq-q"><span class="ch-num">' + (i + 1) + '</span><span>' + esc(item.q) + '</span></p>' +
+          '<div class="mcq-choices">' +
+            item.choices.map((c, j) =>
+              '<button type="button" class="mcq-choice" id="mcq-' + i + '-' + j + '" onclick="pickMcq(' + i + ',' + j + ')">' +
+                '<span class="mcq-num">' + MCQ_MARKS[j] + '</span><span>' + esc(c) + '</span>' +
+              '</button>'
+            ).join('') +
+          '</div>' +
+          '<p class="mcq-fb" id="mcq-fb-' + i + '" role="status" aria-live="polite"></p>' +
+        '</div>'
+      ).join('');
+
+      $('mcq-total').textContent = String(mcq.total);
+      $('mcq-score').textContent = '0';
+      $('mcq-result').classList.add('hidden');
+      $('mcq-result').innerHTML = '';
+    }
+
+    function pickMcq(i, j) {
+      const t = DATA[cur];
+      const item = (t.quiz || [])[i];
+      const box = $('mcq-' + i);
+      const fb = $('mcq-fb-' + i);
+      if (!item || !box || !fb) return;
+      if (box.classList.contains('ok') || box.classList.contains('revealed')) return;
+      const btn = $('mcq-' + i + '-' + j);
+      if (!btn || btn.disabled) return;
+
+      if (j === item.answer) {
+        box.classList.remove('ng');
+        box.classList.add('ok');
+        btn.classList.add('correct');
+        mcq.solved.add(i);
+        Array.prototype.forEach.call(box.querySelectorAll('.mcq-choice'), (b) => { b.disabled = true; });
+        fb.className = 'mcq-fb ok';
+        fb.textContent = '정답이에요! ' + (item.explain || '');
+        $('mcq-score').textContent = String(mcq.solved.size);
+        if (mcq.solved.size === mcq.total) finishMcq();
+        return;
+      }
+
+      mcq.tries[i] = (mcq.tries[i] || 0) + 1;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+
+      if (mcq.tries[i] >= 2) {
+        /* 두 번 틀리면 정답을 보여 주고 해설을 읽게 합니다 */
+        box.classList.remove('ng');
+        box.classList.add('revealed');
+        const ans = $('mcq-' + i + '-' + item.answer);
+        if (ans) ans.classList.add('correct');
+        Array.prototype.forEach.call(box.querySelectorAll('.mcq-choice'), (b) => { b.disabled = true; });
+        fb.className = 'mcq-fb ng';
+        fb.textContent = '정답은 ' + MCQ_MARKS[item.answer] + ' ‘' + item.choices[item.answer] + '’이에요. ' + (item.explain || '');
+        return;
+      }
+
+      box.classList.remove('ng');
+      void box.offsetWidth;
+      box.classList.add('ng');
+      setTimeout(() => box.classList.remove('ng'), 480);
+      fb.className = 'mcq-fb ng';
+      fb.textContent = '아쉬워요. 기사를 다시 떠올려 보고 다른 보기를 골라 보세요.';
+    }
+
+    function finishMcq() {
+      const box = $('mcq-result');
+      box.innerHTML =
+        '<div class="mr-title">🎉 내용 이해 문제 완성!</div>' +
+        '<p>문제 ' + mcq.total + '개를 모두 맞혔어요. 오늘의 뉴스를 참 잘 읽었어요.</p>' +
+        '<button type="button" class="btn btn-primary" onclick="initMcq()">🔁 다시 풀기</button>';
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ============================================================
        9. 토론대장
        ============================================================ */
     let stance = {};
@@ -3017,6 +3297,7 @@
       switchTab('news');
       initMatch();
       initQuiz();
+      initMcq();
       renderDebate();
       renderPrintSheet();
     }
