@@ -2112,8 +2112,8 @@
     const LS_TOPIC = 'chaean_topic_v1';
 
     /* 주제는 DATA 배열 뒤로 갈수록 최신입니다(주제 01 → 02 → 03 … 순서로 덧붙입니다).
-       새 주제가 배포되면 그 최신 주제가 첫 화면으로 열리고, 새 주제가 없으면
-       그 기기에서 마지막으로 보던 주제를 이어서 엽니다.
+       앱을 새로 열 때는 언제나 그 최신 주제(맨 뒤)가 첫 화면으로 열립니다.
+       마지막으로 보던 주제는 이어서 열지 않고, 이전 주제는 주제 목록(select)에서 골라 봅니다.
        화면의 주제 목록(select)은 boot()에서 이 배열을 거꾸로 그려 최신 주제가 맨 위에 옵니다. */
     function latestTopicIndex() { return DATA.length - 1; }
 
@@ -2125,21 +2125,9 @@
       Object.keys(patch).forEach((k) => { prefs[k] = patch[k]; });
       try { localStorage.setItem(LS_TOPIC, JSON.stringify(prefs)); } catch (e) {}
     }
-    function indexOfTopicId(id) {
-      for (let i = 0; i < DATA.length; i++) if (DATA[i].id === id) return i;
-      return -1;
-    }
-    /* 첫 화면에 열 주제 번호: 새 주제가 있으면 최신, 없으면 지난번에 보던 주제 */
+    /* 첫 화면에 열 주제 번호: 앱을 새로 열면 언제나 가장 최신 주제 */
     function pickInitialTopic() {
-      const latest = latestTopicIndex();
-      const latestId = DATA[latest].id;
-      const prefs = loadTopicPrefs();
-      if (prefs.latestId !== latestId) {
-        saveTopicPrefs({ latestId: latestId, lastId: latestId });  /* 새 주제를 처음 만난 기기 */
-        return latest;
-      }
-      const last = indexOfTopicId(prefs.lastId);                   /* 없어진 주제면 -1 */
-      return last >= 0 ? last : latest;
+      return latestTopicIndex();
     }
 
     function loadDebateStore() {
