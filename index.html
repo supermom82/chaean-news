@@ -1277,7 +1277,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 5mm;
-      padding-bottom: 1.6mm;
+      padding-bottom: 1.3mm;
       border-bottom: 1.6pt solid #111;
     }
     .ps-brand {
@@ -1360,12 +1360,12 @@
       display: grid;
       grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
       gap: 3.4mm;
-      margin-top: 3mm;
+      margin-top: 2.4mm;
     }
 
     /* 왼쪽: 오늘의 뉴스 */
     .ps-lead {
-      margin: 0 0 1.7mm;
+      margin: 0 0 1.3mm;
       padding: 0.8mm 0 0.8mm 2mm;
       border-left: 1mm solid #F0C3B2;
       font-size: 8.2pt;
@@ -1378,7 +1378,7 @@
     .ps-body { font-size: 9.3pt; line-height: 1.5; }
     .ps-lead { font-size: 8.9pt; }
     .ps-body p { margin: 0; }
-    .ps-body p + p { margin-top: 1.5mm; }
+    .ps-body p + p { margin-top: 1.2mm; }
     .ps-body p.ps-sub {
       margin-top: 1.9mm;
       font-size: 8.9pt;
@@ -1395,7 +1395,7 @@
 
     /* 오른쪽: 핵심 낱말 정리 */
     .ps-vlist { list-style: none; margin: 0; padding: 0; }
-    .ps-vlist li { padding: 0.85mm 0 1mm; }
+    .ps-vlist li { padding: 0.55mm 0 0.65mm; }
     .ps-vlist li:first-child { padding-top: 0.2mm; }
     .ps-vlist li + li { border-top: 0.5pt dashed #D6D3D1; }
     .ps-vrow { display: flex; align-items: baseline; gap: 1.4mm; }
@@ -1408,12 +1408,12 @@
     .ps-fam b { color: #B45309; font-weight: 700; }
 
     /* ---------- 맨 아래: 토론대장 ---------- */
-    .ps-debate { margin-top: 3.2mm; }
+    .ps-debate { margin-top: 2.6mm; }
     .ps-q {
       display: flex;
       align-items: baseline;
       gap: 2.4mm;
-      padding: 1.7mm 3mm;
+      padding: 1.4mm 3mm;
       border: 1pt solid #374151;
       border-radius: 1.6mm;
       background: #FBEEE8;
@@ -1434,7 +1434,7 @@
       display: table;
       width: 100%;
       table-layout: fixed;
-      margin-top: 1.9mm;
+      margin-top: 1.6mm;
       border: 0.7pt solid #9CA3AF;
     }
     .ps-op {
@@ -1449,14 +1449,14 @@
     .ps-op.disagree .ps-op-t { color: #B91C1C; }
     .ps-op ul { margin: 0; padding-left: 3.8mm; }
     .ps-op li {
-      margin-top: 0.5mm;
+      margin-top: 0.3mm;
       font-size: 8.2pt;
       line-height: 1.36;
       color: #1F2937;
       word-break: keep-all;
     }
 
-    .ps-stance { display: flex; align-items: center; gap: 4.6mm; margin-top: 2mm; }
+    .ps-stance { display: flex; align-items: center; gap: 4.6mm; margin-top: 1.5mm; }
     .ps-stance-label { font-size: 9.2pt; font-weight: 900; }
     .ps-check { display: inline-flex; align-items: center; gap: 1.5mm; font-size: 9.8pt; font-weight: 900; }
     .ps-check i {
@@ -1473,7 +1473,7 @@
     }
     .ps-stance-hint { font-size: 7.6pt; font-weight: 700; color: #78716C; }
 
-    .ps-write-label { margin-top: 2.2mm; font-size: 9.2pt; font-weight: 900; }
+    .ps-write-label { margin-top: 1.7mm; font-size: 9.2pt; font-weight: 900; }
     .ps-write-label em { font-style: normal; font-size: 7.8pt; font-weight: 700; color: #78716C; }
     .ps-write {
       position: relative;
@@ -1481,7 +1481,7 @@
       border: 0.8pt solid #6B7280;
       border-radius: 1.6mm;
     }
-    .ps-rule { height: 8mm; border-bottom: 0.5pt solid #C7C9CE; }
+    .ps-rule { height: 7.6mm; border-bottom: 0.5pt solid #C7C9CE; }
     .ps-rule:last-child { border-bottom: none; }
     .ps-written {
       position: absolute;
@@ -1490,15 +1490,15 @@
       right: 3mm;
       margin: 0;
       font-size: 10pt;
-      line-height: 8mm;
+      line-height: 7.6mm;
       color: #111;
       white-space: pre-wrap;
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
     .ps-foot {
-      margin-top: 2.2mm;
-      padding-top: 1.2mm;
+      margin-top: 1.5mm;
+      padding-top: 1mm;
       border-top: 0.5pt dashed #C7C9CE;
       text-align: center;
       font-size: 7.4pt;
@@ -2130,6 +2130,108 @@
             '반도체가 안 팔리면 나라 경제 전체가 한꺼번에 흔들릴 수 있어 위험해요.',
             '여러 가지 물건을 골고루 팔면 한 가지가 힘들 때 다른 물건이 나라 살림을 도와줄 수 있어요.',
             '갑자기 유행이 바뀌거나 값이 떨어져도 여러 물건이 있으면 견딜 힘이 생깁니다.'
+          ]
+        }
+      },
+      {
+        id: 'endless-race',
+        menu: '주제 04 - 결승선 없는 달리기, 기업의 무한 경쟁',
+        badge: '주제 04 · 경제 / 사회',
+        title: '결승선 없는 달리기, 기업의 무한 경쟁',
+        titleLines: ['결승선 없는 달리기,', '기업의 무한 경쟁'],
+        sub: '1등 기업도 방심하면 밀려나는 비즈니스 세계의 비밀을 알아봅니다.',
+        image: 'images/endless-race.png?v=20270102a',
+        imageAlt: '따스한 햇살 아래 붉은 트랙을 힘차게 달리는 다섯 명의 아이들, 저 멀리 언덕 위로 금빛 트로피와 톱니바퀴, 반짝이는 아이디어 전구가 빛나는 모습',
+        summary: '오늘 1등인 기업도 방심하면 도전자에게 자리를 내주는 기업의 세계, 끊임없이 혁신하며 달려야 하는 까닭을 알아봐요.',
+        body: [
+          '기업의 세계는 ‘결승선 없는 달리기’와 같습니다. 모두가 1등을 향해 달리지만, 오늘 1등인 기업이 내일도 꼭 1등이라는 보장은 없습니다. 앞선 기업이 잠깐 방심해 ' + w('혁신', '낡은 것을 새롭게 바꾸는 일이에요.') + '을 멈추면, 뒤에서 열심히 따라오던 도전자에게 자리를 내주게 됩니다. 그래서 기업의 세계에서는 끊임없는 ' + w('경쟁', '이기려고 서로 겨루는 일이에요.') + '이 이어집니다.',
+          '1등 기업이 무너지는 이유는 여러 가지입니다. 먼저 새로운 기술 변화에 뒤처지면 경쟁에서 ' + w('도태', '여럿 가운데 알맞지 않은 것이 걸러져 떨어져 나가는 일이에요.') + '되기 쉽습니다. 예전에 세계 1위였던 휴대폰 회사는 스마트폰 시대가 왔을 때 빠르게 바꾸지 못해 밀려났습니다. 또 지금의 성공에 ' + w('안주', '지금 자리에 만족해 더 나아지려고 애쓰지 않는 일이에요.') + '해 더 나은 제품을 만들지 않다가, 디지털카메라와 같은 새 기술에 자리를 빼앗긴 회사도 있습니다.',
+          '하지만 ' + w('위기', '어려움이나 위험이 닥쳐 아슬아슬한 때예요.') + '를 ' + w('기회', '마음먹은 일을 해 볼 수 있는 좋은 때예요.') + '로 바꾼 기업도 많습니다. 한 장난감 회사는 여러 사업에 손을 댔다가 큰 어려움을 겪었지만, 무리한 일을 멈추고 원래 잘하던 블록 만들기에 집중해 다시 세계 최고로 올라섰습니다. 반대로 아주 다른 곳에서 경쟁자가 나타나기도 합니다. 아이들이 집에서 게임만 하면 운동화가 덜 팔리는 것처럼, 예상치 못한 변화가 시장에 영향을 줍니다.',
+          '요즘은 인공지능(AI)이 나타나면서 세상이 빠르게 변하는 ' + w('격변', '세상이나 상황이 갑자기 크게 바뀌는 일이에요.') + '의 시대입니다. 이런 큰 변화는 어떤 기업에는 위기가 되고, 빠르게 준비한 기업에는 새로운 기회가 됩니다. 100년 넘게 살아남은 ' + w('장수', '오래오래 건강하게 사는 것이에요. 오랫동안 이어져 온 기업에도 붙여요.') + ' 기업들의 비결도 하나입니다. 지금 자리에 멈추지 않고 끊임없이 혁신하며 계속 달리는 것입니다.'
+        ],
+        vocab: [
+          { word: '혁신', hanja: '革新', parts: [['革', '가죽 혁'], ['新', '새 신']],
+            meaning: '낡은 것을 새롭게 바꾸는 일이에요.',
+            fam: [['革', '혁명'], ['新', '신문']] },
+          { word: '경쟁', hanja: '競爭', parts: [['競', '다툴 경'], ['爭', '다툴 쟁']],
+            meaning: '이기려고 서로 겨루는 일이에요.',
+            fam: [['競', '경기'], ['爭', '전쟁']] },
+          { word: '도태', hanja: '淘汰', parts: [['淘', '일 도'], ['汰', '일 태']],
+            meaning: '여럿 가운데 알맞지 않은 것이 걸러져 떨어져 나가는 일이에요.',
+            fam: [['淘', '도태'], ['汰', '산사태']] },
+          { word: '안주', hanja: '安住', parts: [['安', '편안할 안'], ['住', '살 주']],
+            meaning: '지금 자리에 만족해 더 나아지려고 애쓰지 않는 일이에요.',
+            fam: [['安', '안심'], ['住', '주소']] },
+          { word: '위기', hanja: '危機', parts: [['危', '위태할 위'], ['機', '틀 기']],
+            meaning: '어려움이나 위험이 닥쳐 아슬아슬한 때예요.',
+            fam: [['危', '위험'], ['機', '비행기']] },
+          { word: '기회', hanja: '機會', parts: [['機', '틀 기'], ['會', '모일 회']],
+            meaning: '마음먹은 일을 해 볼 수 있는 좋은 때예요.',
+            fam: [['機', '기계'], ['會', '회의']] },
+          { word: '격변', hanja: '激變', parts: [['激', '격할 격'], ['變', '변할 변']],
+            meaning: '세상이나 상황이 갑자기 크게 바뀌는 일이에요.',
+            fam: [['激', '격변'], ['變', '변화']] },
+          { word: '장수', hanja: '長壽', parts: [['長', '길 장'], ['壽', '목숨 수']],
+            meaning: '오래오래 건강하게 사는 것이에요. 오랫동안 이어져 온 기업에도 붙여요.',
+            fam: [['長', '교장'], ['壽', '수명']] }
+        ],
+        /* 🎭 오늘의 낱말 8개를 모두 넣은 2인 대본 (낭독용) */
+        dialogue: {
+          lines: [
+            { who: '채안', tone: 'kid',
+              parts: ['엄마, 기업의 세계는 ‘결승선 없는 달리기’와 같대요. 오늘 1등인 기업도 내일 꼭 1등이라는 보장은 없다니 정말 신기해요!'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['맞아. 앞선 기업이 잠깐 방심해 ', W('혁신'), '을 멈추면, 뒤에서 열심히 따라오던 도전자에게 자리를 내주게 된단다.'] },
+            { who: '채안', tone: 'kid',
+              parts: ['그래서 기업의 세계에는 끊임없는 ', W('경쟁'), '이 이어지는 거군요! 그럼 1등 기업은 왜 무너져요?'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['새로운 기술 변화에 뒤처지면 경쟁에서 ', W('도태'), '되기 쉽지. 예전에 세계 1위였던 휴대폰 회사도 스마트폰 시대에 빠르게 바꾸지 못해 밀려났단다.'] },
+            { who: '채안', tone: 'kid',
+              parts: ['지금의 성공에 ', W('안주'), '해 더 나은 제품을 만들지 않으면 안 되겠어요. 그런데 ', W('위기'), '를 이겨 낸 기업도 있어요?'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['물론이지. 한 장난감 회사는 여러 사업에 손을 댔다가 큰 어려움을 겪었지만, 무리한 일을 멈추고 원래 잘하던 블록 만들기에 집중해 다시 세계 최고로 올라섰단다. ', W('위기'), '를 ', W('기회'), '로 바꾼 거야.'] },
+            { who: '채안', tone: 'kid',
+              parts: ['아이들이 집에서 게임만 하면 운동화가 덜 팔리는 것처럼, 아주 다른 곳에서도 경쟁자가 나타날 수 있겠네요!'] },
+            { who: '엄마', tone: 'mom',
+              parts: ['그래. 요즘은 인공지능이 나타나 세상이 빠르게 변하는 ', W('격변'), '의 시대야. 100년 넘게 살아남은 ', W('장수'), ' 기업들처럼 지금 자리에 멈추지 않고 끊임없이 ', W('혁신'), '하며 계속 달려야 한단다.'] }
+          ]
+        },
+        match: [
+          { word: '혁신', meaning: '낡은 것을 새롭게 바꾸는 일' },
+          { word: '경쟁', meaning: '이기려고 서로 겨루는 일' },
+          { word: '도태', meaning: '알맞지 않은 것이 걸러져 떨어져 나가는 일' },
+          { word: '안주', meaning: '지금 자리에 만족해 더 애쓰지 않는 일' },
+          { word: '위기', meaning: '어려움이나 위험이 닥쳐 아슬아슬한 때' },
+          { word: '기회', meaning: '마음먹은 일을 해 볼 수 있는 좋은 때' },
+          { word: '격변', meaning: '세상이나 상황이 갑자기 크게 바뀌는 일' },
+          { word: '장수', meaning: '오래오래 건강하게 사는 것' }
+        ],
+        /* ❓ 내용 이해 문제 (객관식) — 초성 퀴즈·낱말 잇기와 함께 퀴즈도전 탭에 나옵니다 */
+        quiz: [
+          { q: '기업의 세계가 ‘결승선 없는 달리기’와 같다고 한 까닭은 무엇인가요?',
+            choices: ['1등을 하면 다시는 경쟁하지 않아도 되기 때문에', '오늘 1등인 기업도 방심하면 도전자에게 자리를 내주기 때문에', '모든 기업이 함께 결승선을 통과하기 때문에', '기업들이 달리기를 아주 좋아하기 때문에'], answer: 1,
+            explain: '오늘 1등인 기업도 잠깐 방심해 혁신을 멈추면, 뒤에서 따라오던 도전자에게 자리를 내주게 되어 끊임없이 경쟁이 이어져요.' },
+          { q: '새로운 기술에 뒤처져 경쟁에서 도태된 회사의 예로 기사에서 든 것은 무엇인가요?',
+            choices: ['스마트폰 시대에 빠르게 바꾸지 못한 휴대폰 회사', '원래 잘하던 블록 만들기에 집중한 장난감 회사', '운동화를 만들어 더 많이 판 회사', '인공지능(AI)을 만드는 회사'], answer: 0,
+            explain: '예전에 세계 1위였던 휴대폰 회사는 스마트폰 시대가 왔을 때 빠르게 바꾸지 못해 밀려났어요.' },
+          { q: '큰 어려움을 겪은 한 장난감 회사가 다시 세계 최고로 올라선 비결은 무엇인가요?',
+            choices: ['여러 사업에 손을 더 많이 대었어요', '새로운 휴대폰을 만들었어요', '무리한 일을 멈추고 원래 잘하던 블록 만들기에 집중했어요', '운동화를 더 많이 팔았어요'], answer: 2,
+            explain: '한 장난감 회사는 무리한 일을 멈추고 원래 잘하던 블록 만들기에 집중해 다시 세계 최고로 올라섰어요.' },
+          { q: '100년 넘게 살아남은 장수 기업들의 비결로 알맞은 것은 무엇인가요?',
+            choices: ['1등이 되면 그 자리에 머물렀어요', '지금 자리에 멈추지 않고 끊임없이 혁신하며 계속 달렸어요', '새로운 기술은 모두 피했어요', '회사 이름을 자주 바꾸었어요'], answer: 1,
+            explain: '요즘은 인공지능(AI)이 나타나 세상이 빠르게 변하는 격변의 시대예요. 장수 기업들은 지금 자리에 멈추지 않고 끊임없이 혁신하며 계속 달려요.' }
+        ],
+        debate: {
+          q: '1등 기업은 새로운 기술과 혁신에 계속 도전해야 할까요, 아니면 지금 잘하는 일에만 집중해야 할까요?',
+          agree: [
+            '새로운 기술이 나왔을 때 빠르게 바꾸지 못하면 뒤에서 따라오던 회사에 자리를 빼앗길 수 있어요.',
+            '1등이어도 방심하지 않고 끊임없이 혁신해야 오랫동안 장수 기업으로 남을 수 있습니다.',
+            '인공지능(AI)처럼 세상이 빠르게 변하는 때에는 새로운 도전이 새로운 기회가 됩니다.'
+          ],
+          disagree: [
+            '지금 잘하는 일에 집중하면 장난감 회사처럼 다시 세계 최고로 올라설 수 있어요.',
+            '여러 가지 일에 한꺼번에 손을 대면 힘과 돈이 나뉘어 큰 어려움을 겪을 수 있습니다.',
+            '1등 기업은 이미 잘하고 있으니 무리한 도전을 하다가 자리를 잃을 수도 있어요.'
           ]
         }
       }
@@ -3157,7 +3259,7 @@
        9-1. 활동지 인쇄 (A4 1장)
        ============================================================ */
     const PS_ROWS = 6;          // 내 생각 적기 밑줄 개수
-    const PS_LINE_MM = 8;       // 밑줄 한 칸 높이
+    const PS_LINE_MM = 7.6;     // 밑줄 한 칸 높이(.ps-rule height와 같음)
 
     /* 글이 밑줄 칸을 넘는지 미리 재어 봅니다 (화면에 안 보여도 잴 수 있게) */
     function psCountLines(text, fontPt, maxMm) {
